@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
 :root{
-  --navy:#0b1c3d; --navy2:#14295a; --ink:#18263f; --muted:#5c6c8a;
+  --navy:#0b1c3d; --navy2:#14295a; --ink:#18263f; --muted:#4f607d;
   --royal:#2456d6; --royal-2:#4b7cf0; --royal-soft:#e8efff;
   --emerald:#0b9c76; --emerald-soft:#e2f6ef;
   --coral:#ee6041; --coral-soft:#fdece7;
@@ -19,19 +19,32 @@
   --bg:#f3f6fc; --surface:#ffffff; --line:#dde5f2;
   --mono:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Mono CJK KR",monospace;
   --sans:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --fs-base:16.5px; --fs-lead:17.5px; --fs-h3:23px; --fs-h4:18.5px; --fs-h5:16px;
+  --fs-pre:13.6px; --fs-table:15px; --fs-cap:13.5px; --fs-callout:15.5px;
+  --fs-qa:15.5px; --fs-qline:15px; --fs-stept:16px; --fs-toc:13.5px;
+}
+html[data-fs="sm"]{
+  --fs-base:15.2px; --fs-lead:16.2px; --fs-h3:21px; --fs-h4:17px; --fs-h5:15px;
+  --fs-pre:12.6px; --fs-table:14px; --fs-cap:12.6px; --fs-callout:14.4px;
+  --fs-qa:14.4px; --fs-qline:14px; --fs-stept:15px; --fs-toc:12.8px;
+}
+html[data-fs="lg"]{
+  --fs-base:18.6px; --fs-lead:19.6px; --fs-h3:25.5px; --fs-h4:20.5px; --fs-h5:17.6px;
+  --fs-pre:15px; --fs-table:16.6px; --fs-cap:14.6px; --fs-callout:17.2px;
+  --fs-qa:17.2px; --fs-qline:16.4px; --fs-stept:17.6px; --fs-toc:14.6px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.78;text-align:left;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--fs-base);line-height:1.75;text-align:left;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{max-width:100%}
 strong{font-weight:800;color:var(--navy)}
 a{color:var(--royal)}
-p{margin:0 0 14px}
+p{margin:0 0 16px}
 ::selection{background:#cfe0ff}
 
 /* ---------- top bar ---------- */
 .pbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:80;background:linear-gradient(90deg,var(--royal),var(--emerald) 55%,var(--amber));border-radius:0 3px 3px 0;transition:width .1s linear}
-.topbar{position:fixed;top:0;left:0;right:0;height:60px;z-index:70;display:flex;align-items:center;gap:12px;padding:0 22px;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;z-index:70;display:flex;align-items:center;gap:12px;padding:0 168px 0 22px;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:800;letter-spacing:-.02em;font-size:15px}
 .brand .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--royal) 0%,#3f74f2 45%,var(--emerald) 100%);display:grid;place-items:center;color:#fff;font-size:11.5px;font-weight:900;letter-spacing:.02em;box-shadow:0 6px 14px -6px rgba(36,86,214,.7)}
 .topbar .spacer{flex:1}
@@ -45,7 +58,7 @@ p{margin:0 0 14px}
 .toc-part{display:flex;align-items:center;gap:8px;margin:18px 0 4px;padding:0 10px;font-size:12px;font-weight:900;letter-spacing:.06em;color:var(--navy)}
 .toc-part:first-child{margin-top:0}
 .toc-part i{font-style:normal;display:inline-grid;place-items:center;min-width:26px;height:20px;padding:0 5px;border-radius:6px;background:var(--navy);color:#fff;font-size:10.5px;letter-spacing:.02em}
-.toc a{display:block;padding:5px 12px;margin:1px 0;border-radius:9px;color:var(--muted);text-decoration:none;font-size:13.5px;line-height:1.45;border-left:2px solid transparent;transition:background .12s,color .12s}
+.toc a{display:block;padding:5px 12px;margin:1px 0;border-radius:9px;color:var(--muted);text-decoration:none;font-size:var(--fs-toc);line-height:1.45;border-left:2px solid transparent;transition:background .12s,color .12s}
 .toc a:hover{background:#fff;color:var(--ink)}
 .toc a.active{background:var(--royal-soft);color:var(--royal);font-weight:800}
 .toc a.sub{padding-left:22px;font-size:13px}
@@ -82,22 +95,22 @@ main{min-width:0;max-width:930px}
 
 /* ---------- sections & headings ---------- */
 .block{margin-top:14px}
-.h3{display:flex;align-items:center;gap:10px;font-size:23px;line-height:1.35;font-weight:900;letter-spacing:-.025em;color:var(--navy);margin:46px 0 12px;padding-left:15px;position:relative}
+.h3{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:var(--fs-h3);line-height:1.35;font-weight:900;letter-spacing:-.025em;color:var(--navy);margin:46px 0 12px;padding-left:15px;position:relative}
 .h3::before{content:"";position:absolute;left:0;top:.24em;bottom:.24em;width:5px;border-radius:4px;background:linear-gradient(180deg,var(--royal),var(--emerald))}
-.h4{font-size:18.5px;font-weight:900;letter-spacing:-.02em;color:var(--navy);margin:32px 0 8px;display:flex;align-items:center;gap:8px}
+.h4{font-size:var(--fs-h4);font-weight:900;letter-spacing:-.02em;color:var(--navy);margin:32px 0 8px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .h4::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--emerald);flex:none}
-.h5{font-size:16px;font-weight:800;color:var(--navy);margin:22px 0 6px;letter-spacing:-.01em}
-.lead{font-size:17.5px;color:#2a3a5a;font-weight:500}
+.h5{font-size:var(--fs-h5);font-weight:800;color:var(--navy);margin:22px 0 6px;letter-spacing:-.01em}
+.lead{font-size:var(--fs-lead);color:#2a3a5a;font-weight:500;line-height:1.72}
 
 /* ---------- figures ---------- */
-.fig{margin:26px 0 30px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 22px 40px -28px rgba(15,35,80,.45);break-inside:avoid}
+.fig{margin:30px 0 34px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 22px 40px -28px rgba(15,35,80,.45);break-inside:avoid;position:relative}
 .fig img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#f4f7fd}
-.fig figcaption{display:block;padding:11px 16px 13px;font-size:13.5px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);background:#fff;text-align:left;word-break:keep-all;overflow-wrap:break-word}
+.fig figcaption{display:block;padding:12px 18px 14px;font-size:var(--fs-cap);line-height:1.65;color:#465876;border-top:1px solid var(--line);background:#fff;text-align:left;word-break:keep-all;overflow-wrap:break-word}
 .fig .fig-n{display:inline-block;font-size:11px;font-weight:900;line-height:1.5;letter-spacing:.06em;color:var(--royal);background:var(--royal-soft);border-radius:999px;padding:2px 8px;margin-right:7px;vertical-align:baseline;white-space:nowrap}
 
 /* ---------- tables ---------- */
 .table-wrap{margin:16px 0 22px;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 14px 30px -26px rgba(15,35,80,.4)}
-table{border-collapse:collapse;width:100%;min-width:540px;font-size:15px;line-height:1.6}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:var(--fs-table);line-height:1.62}
 th{padding:11px 16px;text-align:left;background:#eaf1ff;color:var(--navy);font-weight:800;font-size:14px;letter-spacing:-.01em;border-bottom:1px solid #cfdcf5;white-space:nowrap;word-break:keep-all}
 td{padding:11px 16px;border-bottom:1px solid #edf1f9;vertical-align:top;text-align:left;word-break:keep-all;overflow-wrap:break-word}
 tr:last-child td{border-bottom:0}
@@ -106,7 +119,7 @@ td:first-child{font-weight:700;color:var(--navy)}
 td.plain:first-child{font-weight:500;color:inherit}
 
 /* ---------- callouts ---------- */
-.callout{display:flex;gap:12px;padding:14px 18px;margin:18px 0;border-radius:16px;border:1px solid;font-size:15.5px;line-height:1.7;break-inside:avoid}
+.callout{display:flex;gap:12px;padding:14px 18px;margin:18px 0;border-radius:16px;border:1px solid;font-size:var(--fs-callout);line-height:1.72;break-inside:avoid}
 .callout .tag{flex:none;font-size:11.5px;font-weight:900;letter-spacing:.05em;padding:3px 8px;border-radius:8px;height:fit-content;margin-top:3px;white-space:nowrap}
 .callout p{margin:0}
 .callout p + p{margin-top:6px}
@@ -128,28 +141,28 @@ td.plain:first-child{font-weight:500;color:inherit}
 .copy:hover{background:#2a4a86}
 .copy:active{transform:translateY(1px)}
 .copy.done{background:var(--emerald);border-color:var(--emerald);color:#fff}
-.prompt pre{margin:0;padding:15px 18px 17px;overflow-x:auto;font-family:var(--mono);font-size:13.3px;line-height:1.72;color:#e8efff;white-space:pre-wrap;word-break:break-word;tab-size:2}
+.prompt pre{margin:0;padding:15px 18px 17px;overflow-x:auto;font-family:var(--mono);font-size:var(--fs-pre);line-height:1.7;color:#e8efff;white-space:pre-wrap;word-break:break-word;tab-size:2}
 .prompt pre code{font-family:inherit}
 .prompt.mini pre{padding:12px 16px;font-size:13.3px}
 .prompt.mini{margin:12px 0 16px}
 
 /* inline question copy line */
-.qline{display:flex;align-items:center;gap:10px;background:#0d1a33;color:#e8efff;border:1px solid #1b3058;border-radius:13px;padding:8px 9px 8px 15px;margin:4px 0 10px;font-size:15px;line-height:1.55;box-shadow:0 16px 26px -22px rgba(9,22,52,.6)}
+.qline{display:flex;align-items:center;gap:10px;background:#0d1a33;color:#e8efff;border:1px solid #1b3058;border-radius:13px;padding:8px 9px 8px 15px;margin:4px 0 10px;font-size:var(--fs-qline);line-height:1.55;box-shadow:0 16px 26px -22px rgba(9,22,52,.6)}
 .qline .qtext{flex:1;font-weight:700;min-width:0}
 .qline .copy{padding:3px 10px;font-size:11.5px}
 
 /* ---------- steps ---------- */
-.steps{counter-reset:st;list-style:none;margin:14px 0 22px;padding:0;display:grid;gap:10px}
-.steps>li{counter-increment:st;position:relative;padding:13px 18px 13px 58px;background:#fff;border:1px solid var(--line);border-radius:15px;break-inside:avoid}
+.steps{counter-reset:st;list-style:none;margin:14px 0 22px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.steps>li{counter-increment:st;position:relative;min-width:0;padding:13px 18px 13px 58px;background:#fff;border:1px solid var(--line);border-radius:15px;break-inside:avoid}
 .steps>li::before{content:counter(st);position:absolute;left:14px;top:13px;width:29px;height:29px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(140deg,var(--royal),#4b7cf0);color:#fff;font-weight:900;font-size:14px;box-shadow:0 8px 14px -9px rgba(36,86,214,.8)}
-.steps>li .t{display:block;font-weight:800;color:var(--navy);font-size:16px;line-height:1.5}
+.steps>li .t{display:block;font-weight:800;color:var(--navy);font-size:var(--fs-stept);line-height:1.5}
 .steps>li p{margin:4px 0 0}
 .steps>li .prompt{margin:10px 0 6px}
 .steps>li .qline{margin:8px 0 4px}
 
 /* ---------- bullet lists ---------- */
-ul.clean{margin:10px 0 18px;padding:0;list-style:none;display:grid;gap:8px}
-ul.clean li{position:relative;padding-left:22px}
+ul.clean{margin:10px 0 18px;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ul.clean li{position:relative;min-width:0;padding-left:22px}
 ul.clean li::before{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:2px;background:linear-gradient(135deg,var(--royal),var(--emerald))}
 ol.num{margin:10px 0 18px;padding-left:22px;display:grid;gap:8px}
 ol.num li::marker{color:var(--royal);font-weight:800}
@@ -170,7 +183,7 @@ ol.num li::marker{color:var(--royal);font-weight:800}
 .stage .st-sub{font-size:13.5px;color:var(--muted)}
 .qa{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 16px 13px;margin:10px 0;break-inside:avoid}
 .qa .q-badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:900;letter-spacing:.04em;color:var(--royal);background:var(--royal-soft);padding:2px 8px;border-radius:999px;margin-bottom:6px}
-.qa .ans{margin:2px 0 0;font-size:15.5px;line-height:1.7;color:#22324f}
+.qa .ans{margin:2px 0 0;font-size:var(--fs-qa);line-height:1.72;color:#22324f}
 .qa .ans b.lbl{display:block;font-size:11.5px;font-weight:900;letter-spacing:.05em;color:var(--emerald);margin-bottom:1px}
 .qa .ans p{margin:0 0 4px}
 .qa .ans p:last-child{margin-bottom:0}
@@ -187,8 +200,8 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
 .share-demo .row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 16px;font-size:14.5px}
 .share-demo .row b{font-family:var(--mono);font-weight:600;color:var(--royal);font-size:14px}
 .share-demo .row span{color:var(--muted);font-weight:700}
-.tips{display:grid;gap:10px;margin:14px 0 20px}
-.tip{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 17px}
+.tips{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 20px}
+.tip{min-width:0;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 17px}
 .tip .tt{font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px;margin-bottom:2px}
 .tip .tt .ic{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;background:var(--royal-soft)}
 .tip p{margin:0}
@@ -203,7 +216,184 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
 .doc-foot .fchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .doc-foot .fchips a{color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);padding:5px 12px;border-radius:999px}
 
+/* ============================================================
+   2026-12 고도화: 상단 고정 브랜드 배지 · 읽기 도구 · 인터랙티브
+   ============================================================ */
+/* fixed brand badge (top-right) */
+.brand-badge{position:fixed;top:7px;right:16px;z-index:75;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 13px 4px;border-radius:14px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border:1px solid rgba(11,28,61,.13);box-shadow:0 10px 24px -16px rgba(11,28,61,.5),inset 0 1px 0 rgba(255,255,255,.85);pointer-events:none;line-height:1}
+.brand-badge svg{display:block;width:104px;height:auto}
+.brand-badge .bb-author{font-size:11px;font-weight:800;letter-spacing:.01em;color:#2a3a57;white-space:nowrap}
+.brand-badge .bb-author::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--royal);margin-right:5px;vertical-align:2px}
+.brand-short{display:none}
+
+/* topbar reading tools */
+.top-tools{display:flex;align-items:center;gap:9px}
+.fs-control{display:inline-flex;padding:2px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.fs-btn{border:0;background:transparent;color:var(--muted);font:inherit;font-family:var(--sans);font-size:12px;font-weight:800;padding:4px 9px;border-radius:8px;cursor:pointer;line-height:1.3;white-space:nowrap;transition:background .12s,color .12s}
+.fs-btn:hover{color:var(--navy);background:#f2f6fd}
+.fs-btn[aria-pressed="true"]{background:var(--royal);color:#fff;box-shadow:0 4px 10px -6px rgba(36,86,214,.8)}
+.top-progress{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--navy);font:inherit;font-family:var(--sans);font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.top-progress:hover{border-color:#b9cdf3;background:#f8fbff}
+.top-progress b{color:var(--royal);font-weight:900}
+.top-progress .tp-bar{width:42px;height:6px;border-radius:999px;background:#e6edf9;overflow:hidden}
+.top-progress .tp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--royal),var(--emerald));border-radius:999px;transition:width .35s ease}
+.top-progress.done{border-color:#a9e2cf;background:var(--emerald-soft)}
+.top-progress.done b{color:var(--emerald)}
+
+/* sidebar reading tools */
+.side-tools{margin:0 0 14px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;gap:10px}
+.side-fsrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side-fsrow>span{font-size:12px;font-weight:800;color:var(--navy)}
+.side-fs .fs-btn{font-size:11.5px;padding:4px 8px}
+.side-progress .sp-head{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;font-weight:800;color:var(--navy);margin-bottom:5px}
+.side-progress .sp-head b{color:var(--royal);font-size:15px;font-weight:900}
+.sp-bar{height:8px;border-radius:999px;background:#e6edf9;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--royal),var(--emerald));border-radius:999px;transition:width .35s ease}
+.sp-sub{margin-top:5px;font-size:11.5px;color:var(--muted);font-weight:600;line-height:1.45}
+.side-progress.done .sp-sub{color:var(--emerald);font-weight:800}
+.side-progress.done .sp-head b{color:var(--emerald)}
+.sp-reset{margin-top:7px;border:1px solid var(--line);background:#f7faff;color:var(--muted);font:inherit;font-family:var(--sans);font-size:11px;font-weight:700;padding:3px 8px;border-radius:7px;cursor:pointer}
+.sp-reset:hover{color:var(--navy);border-color:#c9d6ee}
+.side-checklist{margin-top:0;font-size:12px}
+.side-checklist summary{cursor:pointer;font-weight:800;color:var(--navy);padding:2px 0;outline-offset:2px}
+.side-checklist .sc-item{display:flex;align-items:flex-start;gap:7px;width:100%;text-align:left;border:0;background:transparent;font:inherit;font-family:var(--sans);font-size:11.8px;line-height:1.42;color:var(--muted);padding:4px 0;cursor:pointer;word-break:keep-all}
+.side-checklist .sc-item:hover{color:var(--navy)}
+.side-checklist .sc-item .box{flex:none;width:14px;height:14px;margin-top:2px;border-radius:4px;border:1.5px solid #b9c8e3;display:grid;place-items:center;font-size:9px;color:#fff;background:#fff;line-height:1}
+.side-checklist .sc-item.done .box{background:var(--emerald);border-color:var(--emerald)}
+.side-checklist .sc-item.done .box::after{content:"✓"}
+.side-checklist .sc-item.done{color:var(--navy);font-weight:700}
+
+/* task check box inside content */
+.task-box{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:24px 0 6px;padding:12px 16px;border-radius:14px;border:1px solid #cddcf8;background:linear-gradient(100deg,#f4f8ff,#f2fbf7);break-inside:avoid}
+.task-info{display:flex;flex-direction:column;gap:1px;min-width:0}
+.task-kicker{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:var(--royal)}
+.task-title{font-size:14.5px;font-weight:800;color:var(--navy);line-height:1.45}
+.chk-btn{flex:none;display:inline-flex;align-items:center;gap:7px;border:1.5px solid #9fc6ef;background:#fff;color:var(--navy);font:inherit;font-family:var(--sans);font-size:13.5px;font-weight:800;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .16s;white-space:nowrap}
+.chk-btn:hover{border-color:var(--royal);color:var(--royal);transform:translateY(-1px)}
+.chk-btn .chk-ic{width:18px;height:18px;border-radius:50%;border:1.5px solid #9fb2d4;display:grid;place-items:center;font-size:11px;color:transparent;background:#fff;transition:all .16s;line-height:1}
+.chk-btn[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff;box-shadow:0 8px 18px -12px rgba(11,156,118,.9)}
+.chk-btn[aria-pressed="true"] .chk-ic{background:#fff;border-color:#fff;color:var(--emerald)}
+.block.task-done>.h3::after,.block.task-done>.h4:first-child::after{content:"✓ 완료";font-size:11px;font-weight:900;color:var(--emerald);background:var(--emerald-soft);border:1px solid #b7e6d6;border-radius:999px;padding:1px 8px;margin-left:4px;letter-spacing:.02em;white-space:nowrap}
+
+/* interactive Q&A */
+.qa-lab{margin:22px 0 6px;padding:16px 18px;border-radius:18px;background:linear-gradient(130deg,#0d1a33 0%,#132a55 100%);color:#e8efff;box-shadow:0 22px 40px -28px rgba(9,22,52,.7)}
+.qa-lab-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.qa-lab-kicker{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#7ee3c4}
+.qa-lab-title{font-size:16px;font-weight:800;color:#fff;margin-top:2px;line-height:1.45}
+.qa-allbtn{flex:none;border:1px solid #3a5590;background:#1d3463;color:#dce7ff;font:inherit;font-family:var(--sans);font-size:12px;font-weight:800;padding:6px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.qa-allbtn:hover{background:#2a4a86}
+.qa-tabs{display:flex;flex-wrap:wrap;gap:7px}
+.qa-tab{border:1px solid #2f4a7d;background:rgba(255,255,255,.05);color:#c4d4f2;font:inherit;font-family:var(--sans);font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.qa-tab:hover{border-color:#7ee3c4;color:#fff}
+.qa-tab.on{background:#7ee3c4;border-color:#7ee3c4;color:#0b1c3d}
+.qa-lab-wrap [hidden]{display:none!important}
+.qa .qline{cursor:pointer;transition:box-shadow .15s}
+.qa .qline:hover{box-shadow:0 0 0 2px rgba(126,227,196,.55),0 16px 26px -22px rgba(9,22,52,.6)}
+.qa .q-badge{cursor:pointer}
+.qa .qa-toggle{display:inline-flex;align-items:center;gap:6px;margin:0 0 2px;border:1px solid #c9d9ff;background:var(--royal-soft);color:var(--royal);font:inherit;font-family:var(--sans);font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;cursor:pointer;transition:all .15s}
+.qa .qa-toggle:hover{background:#dbe7ff;border-color:#a9c2fb}
+.qa .qa-toggle .qa-arrow{display:inline-block;transition:transform .2s;line-height:1}
+.qa .qa-toggle .qa-tg-b{display:none}
+.qa.open .qa-toggle{background:var(--emerald-soft);border-color:#a9e2cf;color:var(--emerald)}
+.qa.open .qa-toggle .qa-arrow{transform:rotate(180deg)}
+.qa.open .qa-toggle .qa-tg-a{display:none}
+.qa.open .qa-toggle .qa-tg-b{display:inline}
+.qa .qa-wait{display:none;align-items:center;gap:6px;margin:8px 2px 2px;font-size:13px;font-weight:700;color:var(--emerald)}
+.qa.busy .qa-wait{display:inline-flex}
+.qa .qa-wait .typing{display:inline-flex;gap:3px}
+.qa .qa-wait .typing i{width:5px;height:5px;border-radius:50%;background:var(--emerald);animation:qTyping .9s infinite}
+.qa .qa-wait .typing i:nth-child(2){animation-delay:.15s}
+.qa .qa-wait .typing i:nth-child(3){animation-delay:.3s}
+@keyframes qTyping{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+.js .qa .ans{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(4px);margin:0;padding:0 2px;overflow:hidden;transition:grid-template-rows .32s ease,opacity .35s ease,transform .35s ease,margin .3s ease,padding .3s ease}
+.js .qa .ans>.ans-in{min-height:0;overflow:hidden;padding:0}
+.js .qa.open .ans{grid-template-rows:1fr;opacity:1;transform:none;margin-top:8px;padding-bottom:2px}
+.js .qa.open .ans>.ans-in{padding-top:8px;border-top:1px dashed #d7e1f1}
+
+/* worksheet prompt builder */
+.pb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.pb-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pb-field.wide{grid-column:1/-1}
+.pb-field label{font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.005em}
+.pb-field label i{font-style:normal;color:var(--royal);font-weight:900;margin-right:4px}
+.pb-input{width:100%;border:1.5px solid #c7d6f0;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-family:var(--sans);font-size:14.5px;line-height:1.5;padding:8px 11px;outline:none;transition:border-color .15s,box-shadow .15s}
+.pb-input::placeholder{color:#93a3be}
+.pb-input:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(36,86,214,.14)}
+textarea.pb-input{resize:vertical;min-height:64px}
+.pb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.pb-act{border:1px solid #c7d6f0;background:#fff;color:var(--navy);font:inherit;font-family:var(--sans);font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;cursor:pointer}
+.pb-act:hover{border-color:var(--royal);color:var(--royal)}
+.pb-live{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--emerald);margin-left:2px}
+.pb-live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(11,156,118,.18)}
+.pb-out{white-space:pre-wrap}
+
+/* idea tabs */
+.idea-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.idea-tab{border:1px solid #c7d6f0;background:#fff;color:var(--muted);font:inherit;font-family:var(--sans);font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all .15s;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.idea-tab .dot{width:8px;height:8px;border-radius:50%;background:#b8c7e0}
+.idea-tab[data-idea="1"] .dot{background:#2456d6}.idea-tab[data-idea="2"] .dot{background:#0b9c76}.idea-tab[data-idea="3"] .dot{background:#ee6041}.idea-tab[data-idea="4"] .dot{background:#e9a10b}
+.idea-tab:hover{border-color:var(--royal);color:var(--navy)}
+.idea-tab.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 10px 18px -14px rgba(11,28,61,.7)}
+.idea-group[hidden]{display:none!important}
+
+/* lightbox */
+.fig img{cursor:zoom-in;transition:transform .25s ease}
+.fig:hover img{transform:scale(1.012)}
+.lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(7,16,36,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lightbox.on{display:flex}
+.lightbox figure{margin:0;max-width:min(1180px,96vw);max-height:92vh;display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);animation:lbIn .22s ease}
+@keyframes lbIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.lightbox img{display:block;width:100%;height:auto;max-height:76vh;object-fit:contain;background:#0d1a33}
+.lightbox figcaption{padding:12px 18px 14px;font-size:14px;line-height:1.6;color:#3a4b68;background:#fff;border-top:1px solid var(--line);word-break:keep-all;overflow-wrap:break-word}
+.lightbox .lb-close{position:absolute;top:16px;right:18px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:17px;font-weight:800;cursor:pointer;display:grid;place-items:center;line-height:1}
+.lightbox .lb-close:hover{background:rgba(255,255,255,.28)}
+
+/* survival game simulation card */
+.survive{margin:22px 0 28px;border-radius:20px;overflow:hidden;background:linear-gradient(150deg,#101f3f 0%,#163063 55%,#0d3f55 100%);color:#eaf1ff;border:1px solid #23406f;box-shadow:0 26px 46px -28px rgba(9,22,52,.7);break-inside:avoid}
+.survive .sv-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 20px 12px}
+.sv-kicker{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:#ffd66b}
+.sv-title{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.015em;margin-top:2px;line-height:1.35}
+.sv-stats{display:flex;gap:8px;flex-wrap:wrap}
+.sv-stat{font-size:11.5px;font-weight:800;color:#c8d8f7;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.sv-stat b{color:#ffd66b;font-size:13.5px}
+.sv-meter{height:8px;margin:0 20px 14px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+.sv-meter i{display:block;height:100%;width:50%;border-radius:999px;background:linear-gradient(90deg,#f0b440,#7ee3c4);transition:width .45s ease}
+.sv-body{padding:0 20px 4px}
+.sv-mission{font-size:13.5px;color:#ffd66b;font-weight:800;margin:0 0 8px;line-height:1.55}
+.sv-q{font-size:16px;line-height:1.65;font-weight:700;margin:0 0 12px;color:#fff;min-height:2.6em}
+.sv-tag{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.06em;color:#0b1c3d;background:#7ee3c4;border-radius:999px;padding:2px 9px;margin-bottom:7px}
+.sv-choices{display:grid;gap:8px;margin-bottom:12px}
+.sv-choice{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1px solid #35548b;background:rgba(255,255,255,.07);color:#eaf1ff;font:inherit;font-family:var(--sans);font-size:14.2px;line-height:1.55;font-weight:600;padding:11px 14px;border-radius:13px;cursor:pointer;transition:all .15s;word-break:keep-all}
+.sv-choice:hover{border-color:#7ee3c4;background:rgba(126,227,196,.14);transform:translateX(2px)}
+.sv-choice .abc{flex:none;width:22px;height:22px;border-radius:7px;background:#2a4a86;color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:1px;line-height:1}
+.sv-fb{margin:0 0 12px;padding:10px 13px;border-radius:12px;font-size:13.8px;line-height:1.6;font-weight:600}
+.sv-fb.ok{background:rgba(11,156,118,.22);border:1px solid rgba(126,227,196,.55);color:#d9fff3}
+.sv-fb.no{background:rgba(238,96,65,.2);border:1px solid rgba(255,152,128,.55);color:#ffe4dc}
+.sv-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 20px 16px}
+.sv-btn{border:0;border-radius:999px;background:linear-gradient(135deg,#ffd66b,#f0a23c);color:#2a1c00;font:inherit;font-family:var(--sans);font-size:13.5px;font-weight:900;padding:9px 18px;cursor:pointer;box-shadow:0 10px 20px -12px rgba(255,190,80,.8);white-space:nowrap}
+.sv-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.sv-btn.ghost{background:rgba(255,255,255,.1);color:#eaf1ff;border:1px solid rgba(255,255,255,.25);box-shadow:none}
+.sv-note{font-size:11.5px;color:#9fb4da;line-height:1.5}
+.sv-result{margin:2px 0 12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:14px;line-height:1.65}
+.sv-result b{color:#ffd66b}
+.sv-result ul{margin:6px 0 0;padding-left:18px}
+
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.6,.2,1),transform .55s cubic-bezier(.2,.6,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .fig img,.sv-meter i,.sp-bar i,.top-progress .tp-bar i{transition:none!important}
+}
+
+/* back to top */
+.to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid #c9d6ee;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--navy);font-size:17px;font-weight:900;display:grid;place-items:center;cursor:pointer;box-shadow:0 14px 26px -16px rgba(11,28,61,.55);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:var(--royal);color:var(--royal)}
+
 /* ---------- responsive ---------- */
+@media (max-width:1320px){ .top-meta{display:none} }
 @media (max-width:1080px){
   .layout{grid-template-columns:minmax(0,1fr);padding:84px 18px 80px;gap:0}
   .sidebar{position:fixed;top:0;left:-330px;bottom:0;width:310px;max-height:none;z-index:90;background:#fff;padding:22px 16px 30px;box-shadow:14px 0 40px -20px rgba(11,28,61,.45);transition:left .25s ease;overflow:auto}
@@ -216,7 +406,6 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
   main{max-width:none}
 }
 @media (max-width:720px){
-  body{font-size:16px}
   .topbar{padding:0 14px;height:56px}
   .cover{padding:30px 22px 26px;border-radius:22px}
   .cover h1{font-size:31px}
@@ -250,12 +439,68 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
   .wrow .wv{width:100%}
   .callout{font-size:14.5px;padding:12px 14px}
   .doc-foot{padding:22px 20px}
+  .pb-grid{grid-template-columns:minmax(0,1fr)}
+  .task-box{padding:11px 13px}
+  .qa-lab{padding:13px 13px}
+  .qa-tab{font-size:11.8px;padding:5px 10px}
+  .survive .sv-head{padding:14px 14px 10px}
+  .sv-meter{margin:0 14px 12px}
+  .sv-body{padding:0 14px 4px}
+  .sv-foot{padding:10px 14px 14px}
+  .sv-title{font-size:16.5px}
+  .sv-q{font-size:15px}
+  .lightbox{padding:10px}
+  .lightbox figcaption{font-size:12.5px;padding:10px 12px}
+}
+@media (max-width:1080px){
+  .topbar{padding-right:132px}
+  .brand-badge{top:9px;right:12px;padding:5px 10px 4px;border-radius:12px}
+  .brand-badge svg{width:88px}
+  .brand-badge .bb-author{font-size:10px}
+  .top-tools .fs-control{display:none}
+  .top-cta{display:none}
+  .top-progress{display:inline-flex}
+}
+@media (max-width:720px){
+  .topbar{padding:0 108px 0 12px;height:56px;gap:8px}
+  .brand-long{display:none}
+  .brand-short{display:inline}
+  .brand{font-size:13px;gap:7px}
+  .brand .mark{width:26px;height:26px;font-size:10.5px;border-radius:8px}
+  .brand-badge{top:9px;right:8px;padding:4px 8px 4px;gap:0;border-radius:11px}
+  .brand-badge svg{width:76px}
+  .brand-badge .bb-author{font-size:9px;letter-spacing:0}
+  .brand-badge .bb-author::before{width:3px;height:3px;margin-right:3px;vertical-align:1px}
+  .top-tools{gap:6px}
+  .top-progress{padding:4px 8px;font-size:11.5px;gap:4px}
+  .top-progress .tp-label,.top-progress .tp-bar{display:none}
+  .toc-toggle{padding:5px 9px;font-size:12px}
+  .to-top{right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:40px;height:40px}
+  .inline{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  .table-wrap td{overflow-wrap:anywhere}
+  .task-info,.qa,.callout>div,.pb-field,.tips .tip{min-width:0}
+  /* 모바일에서도 글자 크기 설정(작게·보통·크게)이 제목·코드·표·캡션까지 반영되도록 */
+  .h3{font-size:calc(var(--fs-h3) - 3px)}
+  .h4{font-size:calc(var(--fs-h4) - 1.5px)}
+  .part-head h2{font-size:calc(var(--fs-h3) + 3px)}
+  .prompt pre{font-size:calc(var(--fs-pre) - 1.2px)}
+  .fig figcaption{font-size:calc(var(--fs-cap) - 1px)}
+  .callout{font-size:calc(var(--fs-callout) - 1px)}
+  .qline{font-size:calc(var(--fs-qline) - 1px)}
+  .table-wrap table{font-size:calc(var(--fs-table) - .5px)}
 }
 @media print{
-  .topbar,.sidebar,.pbar,.backdrop,.copy,.toc-toggle{display:none!important}
+  .topbar,.sidebar,.pbar,.backdrop,.copy,.toc-toggle,.to-top,.lightbox,.qa-lab,.qa-toggle,.qa-wait{display:none!important}
+  .brand-badge{position:static;margin:0 0 10px auto;width:max-content;pointer-events:auto;box-shadow:none;background:#fff;border:1px solid #cbd5e6;-webkit-backdrop-filter:none;backdrop-filter:none;padding:5px 12px}
   body{background:#fff}
   .layout{display:block;padding:0}
-  .part,.fig,.prompt,.qa,.callout,.table-wrap,.steps>li,.tip{break-inside:avoid}
+  .part,.fig,.prompt,.qa,.callout,.table-wrap,.steps>li,.tip,.task-box,.survive,.worksheet{break-inside:avoid}
+  .js .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  .idea-group[hidden]{display:block!important}
+  .qa-lab-wrap [hidden]{display:block!important}
+  .qa-lab-wrap .stage[hidden]{display:flex!important}
+  .js .qa .ans{display:block!important;grid-template-rows:1fr!important;opacity:1!important;transform:none!important;margin-top:8px!important;overflow:visible!important}
+  .js .qa .ans>.ans-in{padding-top:8px!important;border-top:1px dashed #d7e1f1!important}
 }
 </style>
 </head>
@@ -263,16 +508,53 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
 <div class="pbar" id="pbar"></div>
 
 <header class="topbar">
-  <a class="brand" href="#top"><span class="mark">AI</span><span>AI 업무 자동화 · 에이전트 팀 교안</span></a>
+  <a class="brand" href="#top"><span class="mark">AI</span><span class="brand-long">AI 업무 자동화 · 에이전트 팀 교안</span><span class="brand-short">AI 교안</span></a>
   <span class="spacer"></span>
   <span class="top-meta">[생명] 1-1 · 1-2 · 2-2 · 2-3</span>
-  <a class="top-cta" href="#toc-start">목차</a>
-  <button class="toc-toggle" id="tocToggle" type="button" aria-label="목차 열기">☰ 목차</button>
+  <div class="top-tools">
+    <div class="fs-control" role="group" aria-label="글자 크기">
+      <button class="fs-btn" type="button" data-fs="sm" aria-pressed="false">작게</button>
+      <button class="fs-btn" type="button" data-fs="md" aria-pressed="true">보통</button>
+      <button class="fs-btn" type="button" data-fs="lg" aria-pressed="false">크게</button>
+    </div>
+    <button class="top-progress" id="topProgressBtn" type="button" aria-label="실습 진행률 보기"><span class="tp-label">실습</span><span class="tp-bar"><i id="topProgressBar"></i></span><b id="topProgressText">0%</b></button>
+    <a class="top-cta" href="#toc-start">목차</a>
+    <button class="toc-toggle" id="tocToggle" type="button" aria-label="목차 열기">☰ 목차</button>
+  </div>
 </header>
+<div class="brand-badge" role="img" aria-label="SAMSUNG, AI 강사 유혁상">
+  <svg viewBox="0 0 140 34" aria-hidden="true" focusable="false">
+    <g transform="rotate(-5 70 17)">
+      <ellipse cx="70" cy="17" rx="61" ry="11.5" fill="#1428A0"/>
+      <text x="70" y="21.2" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, 'Noto Sans KR', sans-serif" font-weight="900" font-size="12.2" letter-spacing="0.9">SAMSUNG</text>
+    </g>
+  </svg>
+  <span class="bb-author">AI 강사 유혁상</span>
+</div>
 <div class="backdrop" id="backdrop"></div>
 
 <div class="layout" id="toc-start">
 <aside class="sidebar" id="sidebar" aria-label="교안 목차">
+  <div class="side-tools">
+    <div class="side-fsrow">
+      <span>글자 크기</span>
+      <div class="fs-control side-fs" role="group" aria-label="글자 크기 조절">
+        <button class="fs-btn" type="button" data-fs="sm" aria-pressed="false">작게</button>
+        <button class="fs-btn" type="button" data-fs="md" aria-pressed="true">보통</button>
+        <button class="fs-btn" type="button" data-fs="lg" aria-pressed="false">크게</button>
+      </div>
+    </div>
+    <div class="side-progress" id="sideProgress">
+      <div class="sp-head"><span>실습 진행률</span><b id="sideProgressText">0%</b></div>
+      <div class="sp-bar"><i id="sideProgressBar"></i></div>
+      <div class="sp-sub" id="sideProgressCount">0 / 13 완료</div>
+      <button type="button" class="sp-reset" id="progressReset">진행률 초기화</button>
+    </div>
+    <details class="side-checklist" id="sideChecklistWrap">
+      <summary>실습 체크리스트</summary>
+      <div id="sideChecklist"></div>
+    </details>
+  </div>
   <nav class="toc">
     <div class="toc-part"><i>1-1</i>AI 이해와 자동화</div>
     <a href="#s-1-1-1">생성형 AI란 무엇인가</a>
@@ -324,7 +606,7 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
   <div class="eyebrow">삼성생명 · 생성형 AI 업무 세미나</div>
   <h1>AI 업무 자동화와<br><em>에이전트 팀</em> 만들기</h1>
   <p class="cover-lede">[생명] 1-1 · 1-2 · 2-2 · 2-3 통합 교안. 생성형 AI의 기본 개념부터 Gemini Gem 실습, Claude Code Subagent, 그리고 나만의 에이전트 팀까지 — 실습 장면 하나하나를 그림으로 따라가며 익히는 교안입니다.</p>
-  <div class="cover-chips"><span class="chip">4개 파트</span><span class="chip">일러스트 20컷</span><span class="chip">모든 프롬프트 원클릭 복사</span><span class="chip">실습 7개</span></div>
+  <div class="cover-chips"><span class="chip">4개 파트</span><span class="chip">일러스트 20컷</span><span class="chip">모든 프롬프트 원클릭 복사</span><span class="chip">실습 체크리스트 13개</span><span class="chip">2026.12 최신화</span></div>
   <div class="cover-cards">
     <a class="ccard" href="#p-1-1"><b>1-1</b><span>AI 이해와 자동화</span></a>
     <a class="ccard" href="#p-1-2"><b>1-2</b><span>Gem 만들기 실습</span></a>
@@ -440,6 +722,10 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
       <li>회의 자료를 매번 같은 구조의 요약본으로 만드는 일</li>
     </ul>
     <p>이 칸에 적은 업무가, 다음 실습의 소재가 됩니다.</p>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">1-1 · 내 자동화 후보 1건 정의</span></div>
+      <button class="chk-btn" type="button" data-task="auto-candidate" data-title="1-1 · 내 자동화 후보 1건 정의" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <section class="block" id="s-1-1-7">
@@ -474,6 +760,11 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
   </div>
 
   <div class="callout warn"><span class="tag">실습 안내</span><div><p>⚠️ 실습에서 사용되는 예제 데이터와 주제는, 원활한 진행 및 편의를 위해 특정 직무를 예시로 진행합니다. 이후 ‘나만의 실습해보기’ 세션에서 더 다양하고 개인화된 주제로 진행합니다.</p></div></div>
+
+  <div class="callout info"><span class="tag">2026.12 기준</span><div>
+    <p><strong>Gem 메뉴 위치가 바뀌었습니다:</strong> 2026년 11월 17일부터 Gems는 왼쪽 목록이 아니라 <strong>설정(Settings) → Gems</strong>에 있습니다. Google은 Gems를 <strong>스킬(Skills)</strong>로 옮겨 가는 중이라, 개인 Google 계정은 2026년 12월 17일부터 Gemini 앱에서 Gems가 사라졌고, 회사·학교(Google Workspace) 계정은 <strong>2027년 3월 1일 이후</strong>(교육 계정은 2027년 6월 이후) Gems가 Skills로 완전히 바뀝니다.</p>
+    <p>실습은 <strong>회사(Workspace) 계정</strong>으로 로그인해 진행하세요. 개인 계정으로 로그인하면 Gems 메뉴가 보이지 않습니다. 회사 계정에서는 지금처럼 Gem을 만들고 쓸 수 있으며, 전환이 시작되면 남은 Gem은 스킬 초안으로 자동 이동합니다.</p>
+  </div></div>
 
   <p>이번 시간에는 Gemini의 <strong>Gem</strong> 기능으로 나만의 AI 비서를 직접 만듭니다. 세 가지를 만듭니다. 주제 한 줄로 보고서를 뽑는 리서치 Gem, 보고를 검증하는 생존게임 Gem, 그리고 내 문서를 물려두고 답하는 챗봇 Gem입니다.</p>
   <p>앞 시간에 다룬 자동화의 3단계(입력, 처리, 출력)를 떠올려 주세요. 매번 같은 입력을 같은 기준으로 처리해 같은 형식으로 내보내는 일을 Gem 하나로 묶는 것이 오늘의 목표입니다.</p>
@@ -511,7 +802,7 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     </figure>
     <h5 class="h5">실습 순서</h5>
     <ol class="steps">
-      <li><span class="t">Gem 만들기 화면 열기</span><p><span class="inline">gemini.google.com</span> 접속 후 왼쪽 메뉴에서 <strong>Gem 관리자</strong>, 그다음 <strong>+ 새 Gem</strong>을 누릅니다.</p></li>
+      <li><span class="t">Gem 만들기 화면 열기</span><p><span class="inline">gemini.google.com</span> 접속 후 하단의 <strong>설정(Settings) → Gems</strong>로 들어가 <strong>+ 새 Gem(New Gem)</strong>을 누릅니다. (예전 왼쪽 메뉴의 ‘Gem 관리자’는 2026년 11월 17일부터 설정 안으로 옮겨졌습니다.)</p></li>
       <li><span class="t">이름 입력</span><div class="qline"><span class="qtext">시장동향 리서치-보고 비서</span><button class="copy" type="button">복사</button></div></li>
       <li><span class="t">지침(Instructions) 칸에 시스템 프롬프트 입력</span>
         <p>아래는 출발점입니다. 그대로 복사하지 말고, 앞에서 적은 본인의 업무에 맞게 대괄호 부분을 바꿔서 완성하세요. <strong>[내 업무 영역]</strong> 이부분을 본인 업무에 맞게 변경해 보세요.</p>
@@ -568,19 +859,51 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
  - 출처가 불확실하면 '확인 필요'로 표시한다.
  - 자료에 없는 수치는 지어내지 않는다.</code></pre>
     </div>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">실습 A · 리서치-보고 Gem 만들기</span></div>
+      <button class="chk-btn" type="button" data-task="gem-research" data-title="실습 A · 리서치-보고 Gem 만들기" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <section class="block" id="s-1-2-3">
     <h4 class="h4">실습 B. 임원회의 생존게임 Gem 만들기</h4>
     <p>실습 목적은 방금 만든 보고 내용이 실제 회의에서 어떤 질문을 받을지 시뮬레이션하는 Gem을 만드는 것입니다.</p>
     <p>이걸 왜 하냐면, 보고서를 “만드는 것”에서 멈추지 않고 <strong>“검증받는 것”</strong>까지 체험하기 위해서입니다. 부서장 업무에 가장 가까운 흐름입니다.</p>
+
+    <!-- 인터랙티브: 임원회의 생존게임 미니 시뮬레이션 -->
+    <div class="survive" id="survivalGame" aria-label="임원회의 생존게임 체험">
+      <div class="sv-head">
+        <div>
+          <div class="sv-kicker">MINI GAME · 체험용 시뮬레이션</div>
+          <div class="sv-title">임원회의 생존게임 — 보고서가 공격받는 순간</div>
+        </div>
+        <div class="sv-stats">
+          <span class="sv-stat">라운드 <b id="svRound">0</b>/3</span>
+          <span class="sv-stat">생존 확률 <b id="svProb">50%</b></span>
+        </div>
+      </div>
+      <div class="sv-meter"><i id="svMeter"></i></div>
+      <div class="sv-body">
+        <div class="sv-mission">오늘의 미션 · 이번 주 생명보험 시장동향 보고를 임원회의에서 발표한다.</div>
+        <div class="sv-tag" id="svTag" hidden></div>
+        <p class="sv-q" id="svQuestion">아래 <strong>시뮬레이션 시작</strong>을 누르면 임원들이 던질 공격 질문이 하나씩 나옵니다. 위기 상황에서 어떤 답변을 고를지 직접 테스트해 보세요.</p>
+        <div class="sv-choices" id="svChoices"></div>
+        <div class="sv-fb" id="svFeedback" hidden></div>
+        <div class="sv-result" id="svResult" hidden></div>
+      </div>
+      <div class="sv-foot">
+        <button class="sv-btn" id="svStart" type="button">시뮬레이션 시작</button>
+        <span class="sv-note">체험용 예시입니다. 실제 생존게임 Gem은 입력한 안건에 맞춰 질문을 새로 만듭니다.</span>
+      </div>
+    </div>
+
     <figure class="fig">
       <img src="images/img-07.png" alt="회의실 스크린 앞에서 임원들의 날카로운 질문에 대비해 발표하는 모습과 난이도 별·하트·방패 같은 게임 요소" loading="lazy" width="1344" height="756">
       <figcaption><span class="fig-n">IMG 07</span> 임원회의 생존 시뮬레이터 — 내 보고서가 실제 회의에서 받을 질문을 게임처럼 미리 시험해 봅니다.</figcaption>
     </figure>
     <h5 class="h5">실습 순서</h5>
     <ol class="steps">
-      <li><span class="t">새 Gem 만들기</span><p><strong>+ 새 Gem</strong>을 누릅니다.</p></li>
+      <li><span class="t">새 Gem 만들기</span><p><strong>설정 → Gems</strong> 화면에서 <strong>+ 새 Gem</strong>을 누릅니다.</p></li>
       <li><span class="t">이름 입력</span><div class="qline"><span class="qtext">회의 생존 시뮬레이터</span><button class="copy" type="button">복사</button></div></li>
       <li><span class="t">지침(Instructions) 칸에 입력</span>
         <div class="prompt">
@@ -611,6 +934,10 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
       </li>
     </ol>
     <p>이 실습은 “내가 만든 보고가 실제로 통할까”를 안전하게 미리 시험해보는 용도입니다. 부담 없이, 본인의 진짜 안건을 넣어 보세요.</p>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">실습 B · 회의 생존 시뮬레이터 Gem 만들기</span></div>
+      <button class="chk-btn" type="button" data-task="gem-survival" data-title="실습 B · 회의 생존 시뮬레이터 Gem 만들기" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <hr class="divider">
@@ -645,14 +972,21 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     <p>실습 목적은 삼성 팩 건강보험 상품요약서를 물려두고, 보장내용과 가입조건을 정확히 답해주는 챗봇 Gem을 만드는 것입니다. 결과물은 나만의 <strong>“삼성 팩 건강보험 상품 안내 챗봇”</strong>입니다.</p>
     <div class="callout info"><span class="tag">준비물</span><div>
       <p><strong>실습 파일</strong> · 삼성 팩 건강보험 상품요약서 PDF (공시자료)</p>
-      <p>다른 자료 찾아보기 → <a href="https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M" target="_blank" rel="noopener noreferrer">삼성생명 공시실</a></p>
+      <p>다른 자료 찾아보기 → <a href="https://www.samsunglife.com/individual/products/disclosure/sales/PDO-PRPRI010110M" target="_blank" rel="noopener noreferrer">삼성생명 공시실 · 보험상품목록</a></p>
     </div></div>
 
     <h5 class="h5">실습 순서</h5>
     <ol class="steps">
-      <li><span class="t">새 Gem 만들기</span><p><span class="inline">gemini.google.com</span> 접속 후 <strong>Gem 관리자</strong>, 그다음 <strong>+ 새 Gem</strong>을 누릅니다.</p></li>
+      <li><span class="t">새 Gem 만들기</span><p><span class="inline">gemini.google.com</span> 접속 후 <strong>설정(Settings) → Gems</strong>, 그다음 <strong>+ 새 Gem</strong>을 누릅니다.</p></li>
       <li><span class="t">이름 입력</span><div class="qline"><span class="qtext">삼성 팩 건강보험 상품 안내 챗봇</span><button class="copy" type="button">복사</button></div></li>
-      <li><span class="t">지식 파일 업로드</span><p>이번 실습의 핵심 단계입니다. Gem 편집 화면의 <strong>지식(Knowledge)</strong> 파일 추가 영역에, 배포받은 상품요약서 PDF를 업로드합니다.</p></li>
+      <li><span class="t">지식 파일 업로드</span>
+        <p>이번 실습의 핵심 단계입니다. Gem 편집 화면을 아래로 내려 <strong>지식(Knowledge)</strong> → <strong>파일 추가(Add files)</strong>를 누르고, <strong>파일 업로드(Upload files)</strong>(내 기기) 또는 <strong>Drive에서 파일 추가</strong>(구글 드라이브)로 배포받은 상품요약서 PDF를 올립니다.</p>
+        <ul class="clean">
+          <li><strong>지원 형식</strong>: PDF, DOC·DOCX·TXT·RTF·HWP·HWPX·Google Docs 문서, XLS·XLSX·CSV·TSV·Google Sheets 데이터</li>
+          <li><strong>업로드 제한</strong>: 한 번에 최대 10개, 파일당 최대 100MB(문서 기준. 계정·요금제에 따라 제한이 다를 수 있으니 업로드 화면의 안내를 확인하세요.)</li>
+          <li><strong>팁</strong>: Drive에 있는 파일을 추가하면 원본을 고칠 때 Gem이 최신 버전을 자동으로 읽습니다. 기기에서 올린 파일은 내용이 바뀌면 다시 올려야 합니다. NotebookLM 노트북도 소스로 붙일 수 있지만, NotebookLM을 소스로 쓴 Gem은 팀에 공유할 수 없습니다.</li>
+        </ul>
+      </li>
       <li><span class="t">지침(Instructions) 칸에 시스템 프롬프트 입력</span>
         <div class="prompt">
           <div class="prompt-head"><span class="prompt-label">상품 안내 챗봇 · Gem 지침</span><button class="copy" type="button">복사</button></div>
@@ -683,69 +1017,109 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     </figure>
 
     <h4 class="h4">예시 질문과 예상 답변</h4>
-    <p>아래 질문들을 차례로 넣어 보세요. 쉬운 질문에서 점점 까다로운 질문으로 갑니다. 각 질문 옆의 예상 답변은 상품요약서에 실제로 담긴 내용입니다. 챗봇이 이 내용을 정확히 찾아오는지 확인하면 됩니다.</p>
+    <p>아래 질문 카드(<strong>질문 1~10</strong>)를 누르면 챗봇의 예상 답변이 펼쳐집니다. 1단계(단순 조회)에서 4단계(문서에 없는 내용)까지 직접 눌러 보며, 챗봇이 상품요약서에 담긴 내용을 정확히 찾아오는지 확인해 보세요. 각 답변은 상품요약서에 실제로 담긴 내용을 바탕으로 한 예시입니다.</p>
     <figure class="fig">
       <img src="images/img-10.png" alt="돋보기·달력·비교저울·환각방지 방패가 놓인 4단계 계단을 올라가며 팩트체크하는 모습" loading="lazy" width="1344" height="756">
       <figcaption><span class="fig-n">IMG 10</span> 질문은 <strong>단순 조회 → 조건부 판단 → 비교·종합 → 문서에 없는 내용</strong> 4단계로 점점 까다로워집니다. 마지막 단계에서 “없으면 없다”고 답하면 정상입니다.</figcaption>
     </figure>
 
-    <div class="stage"><span class="st-badge">1단계</span><h5>단순 조회</h5><span class="st-sub">문서에 그대로 적힌 내용</span></div>
-    <div class="qa">
+    <!-- 인터랙티브 Q&A 체험 -->
+    <div class="qa-lab">
+      <div class="qa-lab-head">
+        <div>
+          <div class="qa-lab-kicker">INTERACTIVE Q&amp;A · 상품 안내 챗봇 체험</div>
+          <div class="qa-lab-title">질문 카드를 누르면 챗봇의 예상 답변이 펼쳐집니다</div>
+        </div>
+        <button class="qa-allbtn" id="qaExpandAll" type="button">전체 답변 펼치기</button>
+      </div>
+      <div class="qa-tabs" role="tablist" aria-label="질문 단계 선택">
+        <button class="qa-tab on" type="button" role="tab" aria-selected="true" data-stage="all">전체 10문항</button>
+        <button class="qa-tab" type="button" role="tab" aria-selected="false" data-stage="1">1단계 · 단순 조회</button>
+        <button class="qa-tab" type="button" role="tab" aria-selected="false" data-stage="2">2단계 · 조건부 판단</button>
+        <button class="qa-tab" type="button" role="tab" aria-selected="false" data-stage="3">3단계 · 비교·종합</button>
+        <button class="qa-tab" type="button" role="tab" aria-selected="false" data-stage="4">4단계 · 문서에 없는 내용</button>
+      </div>
+    </div>
+    <div class="qa-lab-wrap" id="qaLabWrap">
+    <div class="stage" data-stage="1"><span class="st-badge">1단계</span><h5>단순 조회</h5><span class="st-sub">문서에 그대로 적힌 내용</span></div>
+    <div class="qa" data-stage="1">
       <div class="q-badge">질문 1</div>
       <div class="qline"><span class="qtext">이 보험 가입나이가 어떻게 되나요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>만 15세부터 80세까지 가입 가능합니다.<br>단, 삼성 팩 건강보험은 20세부터 가입할 수 있습니다.</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>만 15세부터 80세까지 가입 가능합니다.<br>단, 삼성 팩 건강보험은 20세부터 가입할 수 있습니다.</p></div></div>
     </div>
-    <div class="qa">
+    <div class="qa" data-stage="1">
       <div class="q-badge">질문 2</div>
       <div class="qline"><span class="qtext">주계약 가입한도는 얼마인가요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>주계약 보험가입금액은 100만원에서 1,000만원입니다.<br>단, 특약별 가입한도는 회사 기준에 따라 조정될 수 있습니다.</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>주계약 보험가입금액은 100만원에서 1,000만원입니다.<br>단, 특약별 가입한도는 회사 기준에 따라 조정될 수 있습니다.</p></div></div>
     </div>
-    <div class="qa">
+    <div class="qa" data-stage="1">
       <div class="q-badge">질문 3</div>
       <div class="qline"><span class="qtext">사망보험금은 얼마가 나오나요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>피보험자가 보험기간 중 사망하면 보험가입금액의 100%를 지급합니다.<br>지급사유 발생 시 해당 보험금과 이미 납입한 보험료 중 큰 금액을 지급합니다.</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>피보험자가 보험기간 중 사망하면 보험가입금액의 100%를 지급합니다.<br>지급사유 발생 시 해당 보험금과 이미 납입한 보험료 중 큰 금액을 지급합니다.</p></div></div>
     </div>
 
-    <div class="stage"><span class="st-badge">2단계</span><h5>조건부 판단</h5><span class="st-sub">날짜와 조건이 얽힌 내용</span></div>
-    <div class="qa">
+    <div class="stage" data-stage="2"><span class="st-badge">2단계</span><h5>조건부 판단</h5><span class="st-sub">날짜와 조건이 얽힌 내용</span></div>
+    <div class="qa" data-stage="2">
       <div class="q-badge">질문 4</div>
       <div class="qline"><span class="qtext">암 보장은 가입하면 바로 시작되나요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>아닙니다. 암보장개시일은 계약일부터 90일이 지난 날의 다음 날입니다.<br>즉 가입 후 약 90일의 면책기간이 있습니다.<br>(암직접치료보장특약 등 기준)</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>아닙니다. 암보장개시일은 계약일부터 90일이 지난 날의 다음 날입니다.<br>즉 가입 후 약 90일의 면책기간이 있습니다.<br>(암직접치료보장특약 등 기준)</p></div></div>
     </div>
-    <div class="qa">
+    <div class="qa" data-stage="2">
       <div class="q-badge">질문 5</div>
       <div class="qline"><span class="qtext">치매 보장은 언제부터 시작되나요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>치매상태 보장개시일은 계약일부터 1년이 지난 날의 다음 날입니다.<br>단, 재해로 인한 뇌 손상이 직접 원인인 경우에는 계약일을 보장개시일로 합니다.<br>(경증이상치매진단특약 등 기준)</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>치매상태 보장개시일은 계약일부터 1년이 지난 날의 다음 날입니다.<br>단, 재해로 인한 뇌 손상이 직접 원인인 경우에는 계약일을 보장개시일로 합니다.<br>(경증이상치매진단특약 등 기준)</p></div></div>
     </div>
-    <div class="qa">
+    <div class="qa" data-stage="2">
       <div class="q-badge">질문 6</div>
       <div class="qline"><span class="qtext">가입하고 1년 안에 진단을 받으면 보험금이 어떻게 되나요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>보장개시일 이후 계약일부터 1년 이내에 지급사유가 발생하면,<br>1년 초과 시 지급액의 50%를 지급합니다.<br>(해당 감액 규정이 적용되는 특약 기준)</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>보장개시일 이후 계약일부터 1년 이내에 지급사유가 발생하면,<br>1년 초과 시 지급액의 50%를 지급합니다.<br>(해당 감액 규정이 적용되는 특약 기준)</p></div></div>
     </div>
 
-    <div class="stage"><span class="st-badge">3단계</span><h5>비교 및 종합</h5><span class="st-sub">여러 곳을 종합해야 답이 나오는 내용</span></div>
-    <div class="qa">
+    <div class="stage" data-stage="3"><span class="st-badge">3단계</span><h5>비교 및 종합</h5><span class="st-sub">여러 곳을 종합해야 답이 나오는 내용</span></div>
+    <div class="qa" data-stage="3">
       <div class="q-badge">질문 7</div>
       <div class="qline"><span class="qtext">독감 보장하고 암 보장은 면책기간이 같나요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>다릅니다.<br>독감(인플루엔자) 보장개시일은 계약일부터 10일이 지난 날의 다음 날이고,<br>암 보장개시일은 계약일부터 90일이 지난 날의 다음 날입니다.<br>독감 쪽이 면책기간이 더 짧습니다.</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>다릅니다.<br>독감(인플루엔자) 보장개시일은 계약일부터 10일이 지난 날의 다음 날이고,<br>암 보장개시일은 계약일부터 90일이 지난 날의 다음 날입니다.<br>독감 쪽이 면책기간이 더 짧습니다.</p></div></div>
     </div>
-    <div class="qa">
+    <div class="qa" data-stage="3">
       <div class="q-badge">질문 8</div>
       <div class="qline"><span class="qtext">보험료를 더 싸게 낼 수 있는 방법이 있나요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>가족결합할인 제도가 있습니다.<br>가족계약과 함께 조건을 충족하면 납입보험료의 5%를 할인합니다.<br>조건은 두 계약의 할인 전 보험료 합계가 각각 월 4만원 이상 등입니다.</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>가족결합할인 제도가 있습니다.<br>가족계약과 함께 조건을 충족하면 납입보험료의 5%를 할인합니다.<br>조건은 두 계약의 할인 전 보험료 합계가 각각 월 4만원 이상 등입니다.</p></div></div>
     </div>
-    <div class="qa">
+    <div class="qa" data-stage="3">
       <div class="q-badge">질문 9</div>
       <div class="qline"><span class="qtext">보험료를 안 내도 되는 경우가 있나요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>보험료 납입기간 중 동일한 재해로 여러 신체부위의 장해지급률을<br>합산해 50% 이상인 장해상태가 되면, 차회 이후의 보험료 납입을 면제합니다.</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>보험료 납입기간 중 동일한 재해로 여러 신체부위의 장해지급률을<br>합산해 50% 이상인 장해상태가 되면, 차회 이후의 보험료 납입을 면제합니다.</p></div></div>
     </div>
 
-    <div class="stage"><span class="st-badge">4단계</span><h5>문서에 없는 내용</h5><span class="st-sub">지어내지 않는지 확인</span></div>
-    <div class="qa">
+    <div class="stage" data-stage="4"><span class="st-badge">4단계</span><h5>문서에 없는 내용</h5><span class="st-sub">지어내지 않는지 확인</span></div>
+    <div class="qa" data-stage="4">
       <div class="q-badge">질문 10</div>
       <div class="qline"><span class="qtext">이 보험은 해외에서 다쳐도 보장되나요?</span><button class="copy" type="button">복사</button></div>
-      <div class="ans"><b class="lbl">예상 답변</b><p>상품요약서에서 확인되지 않습니다.<br>자세한 내용은 약관을 확인하시기 바랍니다.</p></div>
+      <button class="qa-toggle" type="button" aria-expanded="false"><span class="qa-tg-a">챗봇 답변 보기</span><span class="qa-tg-b">답변 접기</span><span class="qa-arrow">▾</span></button>
+      <div class="qa-wait" aria-hidden="true"><span class="typing"><i></i><i></i><i></i></span>답변을 불러오는 중…</div>
+      <div class="ans"><div class="ans-in"><b class="lbl">예상 답변</b><p>상품요약서에서 확인되지 않습니다.<br>자세한 내용은 약관을 확인하시기 바랍니다.</p></div></div>
     </div>
+    </div>
+
     <div class="callout mint"><span class="tag">정상 확인</span><div><p>→ 이렇게 “없으면 없다”고 답하면 정상입니다. 만약 챗봇이 그럴듯하게 지어내면, 지침의 판단 기준을 다시 강조해 주세요.</p></div></div>
 
     <h5 class="h5">잘 안 될 때</h5>
@@ -759,6 +1133,10 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     <h5 class="h5">왜 이게 강력한가</h5>
     <p>방금 한 일을 생각해 보세요. 60페이지짜리 상품요약서에서, 가입나이부터 특약별 면책기간 차이까지 즉시 답을 받았습니다. 사람이 직접 찾으면 항목마다 한참 넘겨야 하는 내용입니다.</p>
     <p>실제 업무에서는 이 자리에 여러분 부서가 다루는 실제 문서를 넣으면 됩니다. 상품요약서뿐 아니라 전체 약관, 언더라이팅 가이드, 사내 업무 매뉴얼을 올려두면, 그 문서에 근거해 답하는 전용 챗봇이 됩니다. 문서가 길수록, 사람이 찾기 어려울수록 챗봇의 가치가 커집니다.</p>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">실습 C · 상품 안내 챗봇 Gem 만들기</span></div>
+      <button class="chk-btn" type="button" data-task="gem-chatbot" data-title="실습 C · 상품 안내 챗봇 Gem 만들기" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <hr class="divider">
@@ -775,14 +1153,27 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     </figure>
     <h4 class="h4">공유 방법</h4>
     <ol class="steps">
-      <li><span class="t">Gem 으로 접속하기</span></li>
-      <li><span class="t">공유 버튼을 눌러 링크를 생성합니다.</span></li>
-      <li><span class="t">생성된 링크를 팀원에게 전달하거나, 팀 공간에 게시합니다.</span></li>
+      <li><span class="t"><span class="inline">gemini.google.com</span>에서 <strong>설정 → Gems</strong>로 들어갑니다.</span></li>
+      <li><span class="t">공유할 Gem 옆의 <strong>공유(Share)</strong>를 누릅니다.</span></li>
+      <li><span class="t">특정 사람과 공유하려면 이메일 주소를 입력하고 권한을 고릅니다.</span><p><strong>뷰어(Viewer)</strong>는 공유된 Gem을 사용하고 지침·업로드 파일을 보기만 합니다. <strong>편집자(Editor)</strong>는 지침과 파일을 바꾸고, 다른 사람에게 다시 공유하거나 삭제할 수도 있습니다. 필요하면 만료일 추가, 메시지 작성, 사용자에게 알림 여부를 정한 뒤 <strong>보내기/공유</strong>를 누릅니다.</p></li>
+      <li><span class="t">링크로 공유하려면 <strong>링크 복사(Copy link)</strong>를 누르고, 일반 액세스 범위를 정해 팀 채팅이나 메일로 전달합니다.</span></li>
+      <li><span class="t">지식 파일이 있으면 <strong>파일 접근 권한 공유</strong> 안내에서 뷰어·댓글 작성자·편집자 중 권한을 골라 파일도 함께 공유합니다.</span></li>
     </ol>
-    <div class="share-demo">
-      <div class="row"><b>spartab2b.com</b><span>← 팀에게 공유</span></div>
-      <div class="row"><span>링크가 있는 모든 사용자</span><span>← 링크로 접속하는 누구나 가능</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>일반 액세스 범위</th><th>누가 쓸 수 있나</th><th>사내 공유 팁</th></tr></thead>
+        <tbody>
+          <tr><td data-label="일반 액세스 범위">조직 (Your organization)</td><td data-label="누가 쓸 수 있나">같은 회사·학교 조직 계정으로 로그인한 사람 누구나</td><td data-label="사내 공유 팁">삼성생명처럼 회사(Workspace) 계정을 쓰는 경우 사내 공유에 쓰는 범위입니다.</td></tr>
+          <tr><td data-label="일반 액세스 범위">링크가 있는 모든 사용자</td><td data-label="누가 쓸 수 있나">링크를 받은 누구나(Google 로그인 불필요)</td><td data-label="사내 공유 팁">회사·학교 계정에서는 이 옵션이 보이지 않거나, 관리자의 Drive 공유 설정에 따라 제한될 수 있습니다.</td></tr>
+          <tr><td data-label="일반 액세스 범위">공개 (Public)</td><td data-label="누가 쓸 수 있나">Google 검색으로 누구나 찾을 수 있음</td><td data-label="사내 공유 팁">사내 문서를 지식으로 넣은 Gem은 공개하지 마세요.</td></tr>
+          <tr><td data-label="일반 액세스 범위">비공개 (Private)</td><td data-label="누가 쓸 수 있나">초대받아 액세스 권한이 있는 사람만</td><td data-label="사내 공유 팁">기본값입니다. 초대한 사람만 열 수 있습니다.</td></tr>
+        </tbody>
+      </table>
     </div>
+    <div class="callout warn"><span class="tag">공유 전 확인</span><div>
+      <p>Gem에 올린 <strong>지침과 지식 파일은 액세스 권한이 있는 사람이면 누구나 볼 수 있습니다.</strong> 파일을 보여 주고 싶지 않은 사람에게는 Gem을 공유하지 마세요. 지식에 공유가 지원되지 않는 파일 형식이 있거나 관리자가 Gem 공유를 꺼 두었다면 공유 버튼이 보이지 않을 수 있습니다.</p>
+      <p>공유된 Gem은 공유한 사람의 Google Drive 새 폴더에 저장됩니다. 공유받은 사람은 Gem을 열어 한 번 대화해야 <strong>내 Gems</strong> 목록에 추가됩니다. NotebookLM 노트북을 소스로 쓴 Gem은 공유할 수 없습니다.</p>
+    </div></div>
 
     <h4 class="h4">오늘 만든 Gem 패키지</h4>
     <p>오늘 만든 세 개의 Gem을 팀 공유용으로 묶으면, 바로 활용 가능한 작은 AI 업무 도구 세트가 됩니다.</p>
@@ -795,6 +1186,10 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
           <tr><td data-label="Gem">상품 안내 챗봇</td><td data-label="하는 일">상품요약서 근거 Q&amp;A</td><td data-label="팀에서 쓰는 법">문의 응대와 상품 숙지에 공동 활용</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">만든 Gem 팀에 공유하기</span></div>
+      <button class="chk-btn" type="button" data-task="gem-share" data-title="만든 Gem 팀에 공유하기" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
     </div>
   </section>
 </section>
@@ -811,6 +1206,10 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
   </div>
 
   <div class="callout warn"><span class="tag">실습 안내</span><div><p>⚠️ 실습에서 사용되는 예제 데이터와 주제는, 원활한 진행 및 편의를 위해 특정 직무를 예시로 진행합니다. 이후 ‘나만의 실습해보기’ 세션에서 더 다양하고 개인화된 주제로 진행합니다.</p></div></div>
+
+  <div class="callout info"><span class="tag">2026.12 기준</span><div>
+    <p><strong>Subagent 만드는 방법이 바뀌었습니다:</strong> 예전 강의 자료에 있던 <span class="inline">/agents</span> 선택 화면(마법사)은 Claude Code <strong>v2.1.198에서 제거</strong>되었습니다. 지금 <span class="inline">/agents</span>는 “Claude에게 만들게 하거나 <span class="inline">.claude/agents/</span> 파일을 직접 고치라”는 안내만 보여 줍니다. 공식 문서는 <strong>① Claude에게 만들 에이전트를 설명해 <span class="inline">.claude/agents/</span>에 파일을 쓰게 하거나 ② <span class="inline">.md</span> 파일을 직접 만드는 방법</strong>을 안내합니다(2026년 12월 18일 v2.1.353 기준). 이 교안의 실습 순서도 이 방식에 맞췄습니다.</p>
+  </div></div>
 
   <p>지난 시간에는 Claude Code를 실행하고, 폴더 안 파일을 읽게 해봤습니다. 거기까지는 “내 파일을 읽는다”는 점만 빼면 챗봇과 크게 다르지 않았습니다. 이번 시간에 진짜 차이가 드러납니다.</p>
   <p>이번에 만들 것은 <strong>Subagent</strong>입니다. 메인 에이전트가 모든 일을 직접 하지 않고, 특정 업무를 전담하는 <strong>부하 직원(Subagent)</strong>에게 일을 맡기는 구조입니다. 오늘은 청약 건들을 1차 심사하는 Subagent를 직접 만들어, 폴더에 쌓인 청약 10건을 한 번에 심사하게 만들어 보겠습니다.</p>
@@ -867,6 +1266,10 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
       <figcaption><span class="fig-n">IMG 13</span> 네 가지 축(역할 · 정보 범위 · 출력 형식 · 페르소나)이 퍼즐처럼 맞춰져 하나의 Subagent가 됩니다.</figcaption>
     </figure>
     <div class="callout info"><span class="tag">도움말</span><div><p><strong>혼자 다 채우려 하지 마세요:</strong> 네 칸을 혼자 다 채우는 것이 부담되면, 역할 정도만 정하고 나머지는 Claude에게 제안해 달라고 해도 됩니다. 잠시 후 생성 단계에서 Claude가 함께 만들어 줍니다.</p></div></div>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">Subagent Step 1 · 컨셉 설계</span></div>
+      <button class="chk-btn" type="button" data-task="sub-design" data-title="Subagent Step 1 · 컨셉 설계" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <hr class="divider">
@@ -877,42 +1280,13 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
       <li><span class="t">실습 폴더에서 Claude Code를 실행합니다.</span>
         <p>지난 시간에 만든 실습 폴더(예: work)에서, 폴더 빈 공간을 오른쪽 클릭해 터미널을 열고 <span class="inline">claude</span>를 입력합니다.</p>
       </li>
-      <li><span class="t">Subagent 만들기 메뉴를 엽니다.</span>
-        <p>입력창에 아래를 입력하고 엔터를 누릅니다.</p>
-        <div class="prompt mini">
-          <div class="prompt-head"><span class="prompt-label">명령어 · 에이전트 관리 메뉴 열기</span><button class="copy" type="button">복사</button></div>
-          <pre><code>/agents</code></pre>
-        </div>
-        <ul class="clean">
-          <li>현재 동작중인 Agents(Running, 키보드 오른쪽,왼쪽으로 이동)</li>
-          <li>Agents의 목록(Library , 키보드 오른쪽,왼쪽으로 이동)</li>
-        </ul>
-        <p>화면에 현재 만들어진 에이전트 목록이 나옵니다. 폴더 위치에 따라 이미 만들어진 에이전트가 보일 수 있으니 당황하지 않아도 됩니다.</p>
-      </li>
-      <li><span class="t">새 에이전트 만들기를 선택합니다.</span>
-        <p>Library 탭에서 <strong>Create new agent</strong>를 고르고, 저장 위치를 묻는 화면에서 <strong>Project</strong>를 선택합니다. (이 실습 폴더에서만 쓰는 에이전트를 만드는 것입니다.)</p>
-      </li>
-    </ol>
-
-    <figure class="fig">
-      <img src="images/img-14.png" alt="터미널 화면에서 에이전트를 만들고 .claude/agents 폴더에 새 파일이 반짝이며 생성되는 모습" loading="lazy" width="1344" height="756">
-      <figcaption><span class="fig-n">IMG 14</span> <span class="inline">/agents</span>로 만든 에이전트는 실습 폴더의 <strong>.claude/agents</strong> 폴더 안에 파일로 저장됩니다.</figcaption>
-    </figure>
-
-    <ol class="steps" style="counter-reset:st 3">
-      <li><span class="t">Agent 생성 위치를 정합니다</span>
-        <p><strong>Project</strong>는 현재 작업하는 폴더에 Agent를 만드는 것이고, <strong>Personal</strong>은 홈 디렉토리로 즉, 전역에 만드는 Agent입니다.</p>
-        <p><strong>1번 Project를 선택합니다.</strong></p>
-      </li>
-      <li><span class="t">만드는 방식은 Generate with Claude를 선택합니다.</span>
-        <p>Claude가 우리가 적은 설명을 바탕으로 에이전트를 만들어 줍니다.</p>
-      </li>
-      <li><span class="t">아래 설명을 입력창에 붙여넣습니다.</span>
-        <p>Step 1에서 정한 4축을 문장으로 풀어 적습니다. 그대로 복사해도 되고, 본인 표현으로 바꿔도 됩니다.</p>
+      <li><span class="t">Claude에게 서브에이전트 파일을 만들어 달라고 요청합니다.</span>
+        <p>입력창에 아래 요청을 그대로 붙여넣고 엔터를 누릅니다. Claude가 실습 폴더의 <span class="inline">.claude/agents/</span> 안에 서브에이전트 파일(<span class="inline">.md</span>)을 만들어 줍니다.</p>
         <div class="prompt">
-          <div class="prompt-head"><span class="prompt-label">심사 에이전트 설명 · /agents 입력창에 붙여넣기</span><button class="copy" type="button">복사</button></div>
-          <pre><code>너는 생명보험 청약 건을 1차 심사하는 심사 보조 에이전트야.
-다음 요청이 들어오면 이 에이전트가 호출되도록 description을 작성해줘.
+          <div class="prompt-head"><span class="prompt-label">심사 에이전트 생성 요청 · Claude Code 입력창에 붙여넣기</span><button class="copy" type="button">복사</button></div>
+          <pre><code>.claude/agents 폴더에 생명보험 청약 건을 1차 심사하는 서브에이전트 파일을 만들어줘. (이 프로젝트에서만 사용)
+저장 위치는 프로젝트 범위(.claude/agents/)이고, 파일 이름은 application-reviewer로 해줘.
+이 에이전트가 호출되어야 하는 요청(description):
 - 청약 심사
 - 청약 건 검토
 - 1차 심사
@@ -921,7 +1295,7 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
 - data 폴더의 청약 건 파일들
 - 상품요약서의 가입조건 (가입나이, 보장내용, 면책 등)
 하는 일은 이래.
-1. data폴더의 청약 건들을 모두 읽는다.
+1. data 폴더의 청약 건들을 모두 읽는다.
 2. 각 건을 상품요약서의 가입조건과 대조한다.
 3. 건별로 다음 중 하나로 판정하고 사유를 적는다.
    - 표준인수: 특이사항 없이 인수 가능
@@ -933,46 +1307,66 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
 판단 기준:
 - 자료에 없는 내용은 추측하지 말고 '확인 필요'로 표시한다.
 - 애매한 경우 표준인수로 단정하지 말고 추가확인으로 둔다.
-- 의학적 최종 진단을 내리지 말고, 1차 심사 관점의 의견만 제시한다.</code></pre>
+- 의학적 최종 진단을 내리지 말고, 1차 심사 관점의 의견만 제시한다.
+사용할 도구(tools)는 읽기 전용인 Read, Grep, Glob만 허용하고, 모델(model)은 sonnet으로 설정해줘.</code></pre>
         </div>
       </li>
-      <li><span class="t">에이전트가 사용할 도구를 고릅니다.</span>
-        <ul class="clean">
-          <li><strong>All tools</strong>: 모든 도구 사용 허용 (아래 항목 전체 포함)</li>
-          <li><strong>Read-only tools</strong>: 파일 읽기, 검색 등 아무것도 바꾸지 않는 도구</li>
-          <li><strong>Edit tools</strong>: 파일 수정, 생성하는 도구</li>
-          <li><strong>Execution tools</strong>: 터미널 명령을 실행하는 도구</li>
-          <li><strong>MCP tools</strong>: 연결된 MCP 서버(외부 서비스)의 도구</li>
-          <li><strong>Other tools</strong>: 그 외 나머지 도구</li>
-        </ul>
-        <p>키보드 화살표 아래(↓)키로 이동가능하며 <strong>Continue</strong> 로 진행합니다.</p>
-        <p>☒ 상태가 체크 된 상태입니다.</p>
-      </li>
-      <li><span class="t">에이전트가 사용 될 모델을 선택합니다</span>
-        <ul class="clean">
-          <li><strong>Sonnet</strong>: 일상적인 반복 작업에 효율적 (현재 기본 선택, 체크 표시됨)</li>
-          <li><strong>Opus</strong>: 가장 똑똑함, 복잡하고 어려운 작업에 적합</li>
-          <li><strong>Haiku</strong>: 가장 빠름, 간단한 답변에 적합</li>
-          <li><strong>Inherit from parent</strong>: 메인 대화에서 쓰는 모델을 그대로 사용</li>
-        </ul>
-        <p>이번엔 <strong>Sonnet</strong>으로 진행하겠습니다. 그대로 엔터를 눌러주세요.</p>
-      </li>
-      <li><span class="t">Agent가 구분될 색깔을 고릅니다</span>
-        <p>(그대로 엔터눌러 진행)</p>
-      </li>
-      <li><span class="t">Agent 메모리(기억)를 어디에 저장할 것인지?</span>
-        <p>(그대로 엔터 눌러 진행)</p>
-        <ul class="clean">
-          <li><strong>Project scope (.claude/agent-memory/) (추천)</strong>: 현재 프로젝트 폴더에 저장. 그 프로젝트에 쌓인 지식을 팀원과 같이 쓰고 싶을 때 적합합니다.</li>
-          <li><strong>None</strong>: 기억을 아예 저장하지 않음. 매번 백지 상태로 시작.</li>
-          <li><strong>User scope (~/.claude/agent-memory/)</strong>: 홈 폴더에 저장. 에이전트의 지식이 이 프로젝트와 상관없이 두루 쓸 수 있는 종류일 때 적합해요. 모든 프로젝트에서 기억을 공유합니다.</li>
-          <li><strong>Local scope (.claude/agent-memory-local/)</strong>: 현재 프로젝트에 저장하되, 버전 관리에 올리지 않을 지식일 때 사용해요. 내 컴퓨터에만 남기고 팀과 공유하지 않습니다.</li>
-        </ul>
-      </li>
-      <li><span class="t">마지막 확인 후 저장합니다</span>
-        <p>생성이 끝나면, 실습 폴더의 <span class="inline">.claude/agents</span> 폴더 안에 에이전트 파일이 만들어진 것을 볼 수 있습니다.</p>
+      <li><span class="t">만들어진 파일을 확인합니다.</span>
+        <p>실습 폴더의 <span class="inline">.claude/agents/application-reviewer.md</span> 파일이 생겼는지 확인합니다. 파일 맨 위에는 설정(frontmatter), 그 아래에는 에이전트가 따를 시스템 프롬프트가 들어갑니다. Claude Code는 파일이 새로 생기거나 바뀌면 몇 초 안에 감지하므로, 따로 재시작하지 않아도 바로 쓸 수 있습니다.</p>
+        <div class="prompt">
+          <div class="prompt-head"><span class="prompt-label">예시 · .claude/agents/application-reviewer.md 구조</span><button class="copy" type="button">복사</button></div>
+          <pre><code>---
+name: application-reviewer
+description: 생명보험 청약 건을 1차 심사할 때 사용. 청약 심사, 청약 건 검토, 1차 심사, 인수 심사 요청에 호출된다.
+tools: Read, Grep, Glob
+model: sonnet
+memory: project
+color: blue
+---
+
+너는 생명보험 청약 건을 1차 심사하는 심사 보조 에이전트다.
+data 폴더의 청약 건을 상품요약서의 가입조건과 대조해
+건별로 표준인수 / 추가확인 / 할증검토 / 인수보류 판정과 사유를 표로 정리한다.
+자료에 없는 내용은 '확인 필요'로 표시하고, 애매하면 추가확인으로 둔다.</code></pre>
+        </div>
       </li>
     </ol>
+
+    <figure class="fig">
+      <img src="images/img-14.png" alt="터미널 화면에서 에이전트를 만들고 .claude/agents 폴더에 새 파일이 반짝이며 생성되는 모습" loading="lazy" width="1344" height="756">
+      <figcaption><span class="fig-n">IMG 14</span> Claude에게 요청해 만든 에이전트는 실습 폴더의 <strong>.claude/agents</strong> 폴더 안에 파일로 저장됩니다.</figcaption>
+    </figure>
+
+    <h4 class="h4">설정 항목 이해하기 — 도구 · 모델 · 기억</h4>
+    <p>예전 선택 화면에서 하나씩 고르던 항목은 이제 파일의 설정(frontmatter)으로 저장됩니다. Claude에게 요청할 때 함께 말해도 되고, 만들어진 파일을 열어 직접 고쳐도 됩니다.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>설정</th><th>파일에 쓰는 값</th><th>고르는 기준</th></tr></thead>
+        <tbody>
+          <tr><td data-label="설정">저장 위치</td><td data-label="파일에 쓰는 값"><span class="inline">.claude/agents/</span> (프로젝트) / <span class="inline">~/.claude/agents/</span> (개인)</td><td data-label="고르는 기준"><strong>프로젝트</strong>는 이 실습 폴더에서만, <strong>개인</strong>은 내 컴퓨터의 모든 프로젝트에서 씁니다. 예전 화면의 Project / Personal에 해당합니다. 이번 실습은 프로젝트(<span class="inline">.claude/agents/</span>)에 저장합니다.</td></tr>
+          <tr><td data-label="설정">호출 조건 <span class="inline">description</span></td><td data-label="파일에 쓰는 값">어떤 요청이 오면 이 에이전트를 부를지 적은 문장</td><td data-label="고르는 기준">Claude가 이 문장을 보고 위임 여부를 정합니다. “청약 심사”, “1차 심사”처럼 실제로 칠 요청을 짧고 분명하게 넣습니다.</td></tr>
+          <tr><td data-label="설정">도구 <span class="inline">tools</span></td><td data-label="파일에 쓰는 값">쉼표로 나열 (예: <span class="inline">Read, Grep, Glob</span>) / 비우면 서브에이전트가 쓸 수 있는 모든 도구 / <span class="inline">disallowedTools</span>로 제외</td><td data-label="고르는 기준">파일을 바꾸지 않는 <strong>읽기 전용(Read, Grep, Glob)</strong>부터 시작하는 것이 안전합니다. 대시보드처럼 파일을 직접 만들게 하려면 <span class="inline">Write</span>·<span class="inline">Edit</span>를 더합니다.</td></tr>
+          <tr><td data-label="설정">모델 <span class="inline">model</span></td><td data-label="파일에 쓰는 값"><span class="inline">sonnet</span> / <span class="inline">opus</span> / <span class="inline">haiku</span> / <span class="inline">fable</span> / <span class="inline">inherit</span> / 정확한 모델 ID (생략하면 메인 대화 모델)</td><td data-label="고르는 기준"><strong>2026년 12월 기준</strong>: Opus(5.5)는 복잡한 작업의 권장 시작점, Sonnet(5.5)은 가볍고 범위가 분명한 작업, Haiku(5.5)는 빠르고 단순한 작업, Fable(5.2)은 가장 어렵고 긴 작업에 씁니다. <span class="inline">inherit</span>는 메인 대화에서 쓰는 모델을 그대로 씁니다. 이번 실습은 <strong>Sonnet</strong>으로 진행합니다.</td></tr>
+          <tr><td data-label="설정">기억 <span class="inline">memory</span></td><td data-label="파일에 쓰는 값"><span class="inline">project</span> → <span class="inline">.claude/agent-memory/&lt;에이전트이름&gt;/</span> / <span class="inline">user</span> → <span class="inline">~/.claude/agent-memory/&lt;에이전트이름&gt;/</span> / <span class="inline">local</span> → <span class="inline">.claude/agent-memory-local/&lt;에이전트이름&gt;/</span> / 생략 → 저장 안 함</td><td data-label="고르는 기준"><strong>project</strong>(추천)는 프로젝트에 쌓인 지식을 팀원과 버전 관리로 나눌 수 있고, <strong>user</strong>는 모든 프로젝트에서 공유, <strong>local</strong>은 내 컴퓨터에만 두고 팀과 나누지 않습니다. 기억이 필요 없으면 생략(또는 None)합니다.</td></tr>
+          <tr><td data-label="설정">색깔 <span class="inline">color</span></td><td data-label="파일에 쓰는 값"><span class="inline">red, blue, green, yellow, purple, orange, pink, cyan</span></td><td data-label="고르는 기준">작업 목록과 트랜스크립트에서 어느 에이전트가 도는지 눈으로 구분하는 용도입니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout info"><span class="tag">바뀐 점</span><div>
+      <p>예전에는 <span class="inline">/agents</span>를 입력하면 <strong>Create new agent → Project / Personal → Generate with Claude → 도구 → 모델 → 색깔 → 메모리</strong> 순서의 선택 화면(마법사)이 떴습니다. 이 마법사는 Claude Code <strong>v2.1.198에서 제거</strong>되었고, 지금 <span class="inline">/agents</span>는 “Claude에게 만들게 하거나 <span class="inline">.claude/agents/</span> 파일을 직접 고치라”는 안내만 보여 줍니다. 고르던 항목들은 없어진 것이 아니라 모두 위 파일의 설정(frontmatter)으로 옮겨졌습니다. 예전 버전(v2.1.197 이하)을 쓰는 실습 환경이라면 <span class="inline">/agents</span> 마법사가 그대로 보입니다.</p>
+      <p>Claude Code가 파일을 만들기 전에 권한을 물으면 승인하면 됩니다. 원하는 설정을 말로 분명히 적거나, 만들어진 <span class="inline">.md</span> 파일을 열어 <span class="inline">model: sonnet</span>, <span class="inline">memory: project</span>처럼 한 줄씩 고쳐도 몇 초 안에 반영됩니다.</p>
+    </div></div>
+
+    <div class="prompt mini">
+      <div class="prompt-head"><span class="prompt-label">참고 · /agents (예전 버전 v2.1.197 이하에서 에이전트 관리 메뉴 열기)</span><button class="copy" type="button">복사</button></div>
+      <pre><code>/agents</code></pre>
+    </div>
+
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">Subagent Step 2 · 서브에이전트 생성</span></div>
+      <button class="chk-btn" type="button" data-task="sub-create" data-title="Subagent Step 2 · 서브에이전트 생성" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <hr class="divider">
@@ -992,6 +1386,10 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
       <figcaption><span class="fig-n">IMG 15</span> 요청이 오면 메인이 알맞은 Subagent로 연결(라우팅)하고, 결과 표는 <strong>검증·튜닝</strong>으로 다듬습니다.</figcaption>
     </figure>
     <div class="callout mint"><span class="tag">라우팅이란</span><div><p>우리가 “청약 심사해줘”라고 하면, 메인 에이전트가 그 요청에 맞는 Subagent(청약 심사 보조)를 찾아 연결해 줍니다. 이렇게 요청을 맞는 에이전트에게 이어주는 것을 <strong>라우팅</strong>이라고 합니다. Step 2에서 적은 “이런 요청이 오면 호출되도록”이 바로 이 연결을 정한 것입니다.</p></div></div>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">Subagent Step 3 · 메인에 연결해 실행</span></div>
+      <button class="chk-btn" type="button" data-task="sub-run" data-title="Subagent Step 3 · 메인에 연결해 실행" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <hr class="divider">
@@ -1015,6 +1413,10 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
           <tr><td data-label="무엇이 어긋났나">심사 태도가 들쭉날쭉함</td><td data-label="어디를 고치나">페르소나(신중한 심사역)를 다시 강조</td></tr>
         </tbody>
       </table>
+    </div>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">Subagent Step 4 · 결과 확인과 검증</span></div>
+      <button class="chk-btn" type="button" data-task="sub-verify" data-title="Subagent Step 4 · 결과 확인과 검증" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
     </div>
   </section>
 </section>
@@ -1067,14 +1469,14 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
 
   <section class="block" id="s-2-3-2">
     <h3 class="h3">동료 만들기. 리스크 에이전트 추가</h3>
-    <p>앞에서 심사 에이전트를 만든 것과 같은 방법입니다.</p>
+    <p>앞에서 심사 에이전트를 만든 것과 같은 방법입니다. Claude에게 새 서브에이전트 파일을 만들어 달라고 요청합니다.</p>
     <ol class="steps">
       <li><span class="t">실습 폴더에서 Claude Code를 실행합니다.</span><p>폴더 빈 공간을 오른쪽 클릭해 터미널을 열고 <span class="inline">claude</span>를 입력합니다.</p></li>
-      <li><span class="t"><span class="inline">/agents</span>로 새 에이전트를 만듭니다.</span><p>입력창에 <span class="inline">/agents</span>를 입력하고, <strong>Create new agent</strong>, <strong>Project</strong>, <strong>Generate with Claude</strong> 순서로 선택합니다.</p></li>
-      <li><span class="t">아래 설명을 붙여넣습니다.</span>
+      <li><span class="t">Claude에게 리스크 에이전트 파일을 만들어 달라고 요청합니다.</span><p>입력창에 아래 요청을 붙여넣고 엔터를 누르면 <span class="inline">.claude/agents/</span> 폴더에 파일이 생깁니다.</p>
         <div class="prompt">
-          <div class="prompt-head"><span class="prompt-label">리스크 점검 에이전트 설명 · /agents 입력창에 붙여넣기</span><button class="copy" type="button">복사</button></div>
-          <pre><code>너는 청약 건들 중에서 위험 신호가 있는 건을 가려내는 리스크 점검 에이전트야.
+          <div class="prompt-head"><span class="prompt-label">리스크 점검 에이전트 생성 요청 · Claude Code 입력창에 붙여넣기</span><button class="copy" type="button">복사</button></div>
+          <pre><code>.claude/agents 폴더에 청약 건들 중에서 위험 신호가 있는 건을 가려내는 리스크 점검 서브에이전트 파일을 만들어줘. (프로젝트 범위)
+파일 이름은 risk-checker로 해줘. 도구(tools)는 Read, Grep, Glob만, 모델(model)은 sonnet, 기억(memory)은 project로 설정해줘.
 다음 요청이 들어오면 이 에이전트가 호출되도록 description을 작성해줘.
 - 리스크 점검
 - 위험 건 점검
@@ -1082,7 +1484,7 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
 이 에이전트가 참고할 데이터는 다음이야.
 - data 폴더의 청약 건 파일들
 하는 일은 이래.
-1. data폴더의 청약 건들을 읽는다.
+1. data 폴더의 청약 건들을 읽는다.
 2. 위험 신호가 있는 건만 가려낸다.
    (예: 중대 병력, 고령, 고위험 직업, 가입나이 초과 가능성, 검진 이상소견 등)
 3. 가려낸 건들을 주의 정도가 높은 순으로 정리한다.
@@ -1094,8 +1496,12 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
 - 의학적 최종 진단을 내리지 말고, 점검 관점의 주의 신호만 제시한다.</code></pre>
         </div>
       </li>
-      <li><span class="t">이전챕터에서 진행한 것과 똑같이 생성까지 진행</span></li>
+      <li><span class="t">만들어진 파일을 확인합니다.</span><p>앞 챕터와 똑같이 <span class="inline">.claude/agents/risk-checker.md</span> 파일의 설정(도구·모델·기억)과 지침을 확인하고, 필요하면 Claude에게 고쳐 달라고 하거나 파일을 직접 수정합니다.</p></li>
     </ol>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">리스크 에이전트 추가</span></div>
+      <button class="chk-btn" type="button" data-task="risk-agent" data-title="리스크 에이전트 추가" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <hr class="divider">
@@ -1122,7 +1528,7 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
       <figcaption><span class="fig-n">IMG 17</span> 심사 에이전트(클립보드)와 리스크 에이전트(경고 레이더)의 결과를 메인이 모아 <strong>한눈에 보는 HTML 대시보드</strong>로 완성합니다.</figcaption>
     </figure>
     <p>여기서 첫 번째로 호출되는 심사 에이전트가, 앞에서 직접 만든 바로 그 에이전트입니다. 내가 만든 에이전트가 팀의 일원으로 들어가 일하는 모습입니다.</p>
-    <p>만드는 도중 파일을 저장하겠냐고 물으면, <strong>1번(yes)</strong>을 입력하고 엔터를 누릅니다.</p>
+    <p>만드는 도중 파일을 만들거나 저장하겠냐고 권한을 물으면, <strong>승인(Yes)</strong>을 선택합니다.</p>
     <h4 class="h4">결과물 확인하기</h4>
     <p>작업이 끝나면, 실습 폴더에 <span class="inline">dashboard.html</span> 파일이 생깁니다. 이 파일을 두 번 누르면 웹브라우저가 열리면서 대시보드가 나타납니다.</p>
     <p>우리는 코드를 한 줄도 쓰지 않았는데, 청약 현황을 한눈에 보는 보고용 대시보드가 만들어졌습니다.</p>
@@ -1130,6 +1536,10 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     <div class="callout quote"><span class="tag">다듬기</span><div><p>대시보드의 디자인이나 항목이 마음에 들지 않으면, “표에 가입금액 열을 추가해줘”, “위험 건을 빨간색으로 강조해줘”처럼 고쳐 달라고 하면 됩니다. Claude가 HTML을 다시 만들어 줍니다.</p></div></div>
     <div class="qline"><span class="qtext">표에 가입금액 열을 추가해줘</span><button class="copy" type="button">복사</button></div>
     <div class="qline"><span class="qtext">위험 건을 빨간색으로 강조해줘</span><button class="copy" type="button">복사</button></div>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">종합 보고 대시보드 만들기</span></div>
+      <button class="chk-btn" type="button" data-task="dashboard" data-title="종합 보고 대시보드 만들기" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <section class="block" id="s-2-3-4">
@@ -1137,12 +1547,16 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     <p>여력이 되면, 동료를 한 명 더 붙여 팀을 셋으로 키워 보세요. <strong>분류 에이전트</strong>입니다.</p>
     <ul class="clean">
       <li><strong>역할</strong>: 청약 건들을 연령대별, 상품별, 판정별로 묶어 분포를 집계</li>
-      <li><strong>만드는 법</strong>: 위 리스크 에이전트와 같은 순서로 <span class="inline">/agents</span>에서 생성</li>
+      <li><strong>만드는 법</strong>: 위 리스크 에이전트와 같은 방식으로, Claude에게 요청해 <span class="inline">.claude/agents/</span>에 파일로 생성</li>
       <li><strong>힌트</strong>: 설명에 “data/applications 폴더의 청약 건들을 기준별로 집계해서 표로 보여줘”를 넣고, 4축(역할, 정보 범위, 출력 형식, 페르소나)을 본인 표현으로 채워보세요.</li>
     </ul>
     <div class="qline"><span class="qtext">data/applications 폴더의 청약 건들을 기준별로 집계해서 표로 보여줘</span><button class="copy" type="button">복사</button></div>
     <p>완성하면 메인에게 “심사, 분류, 리스크 세 에이전트로 청약 종합 보고 대시보드를 만들어줘”라고 시켜, 세 명이 협업한 결과를 대시보드로 받을 수 있습니다.</p>
     <div class="qline"><span class="qtext">심사, 분류, 리스크 세 에이전트로 청약 종합 보고 대시보드를 만들어줘</span><button class="copy" type="button">복사</button></div>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">도전 과제 · 분류 에이전트 (선택)</span></div>
+      <button class="chk-btn" type="button" data-task="classifier" data-title="도전 과제 · 분류 에이전트 (선택)" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <hr class="divider">
@@ -1159,6 +1573,15 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
       <figcaption><span class="fig-n">IMG 18</span> 나만의 에이전트 아이디어 메뉴 인포그래픽 — <strong>4개 묶음을 색으로 구분</strong>하고, 각 묶음 안의 에이전트들이 팀으로 연결된 모습입니다.</figcaption>
     </figure>
 
+    <div class="idea-tabs" role="tablist" aria-label="에이전트 아이디어 묶음">
+      <button class="idea-tab on" type="button" role="tab" aria-selected="true" data-idea="all"><span class="dot" style="background:#52627f"></span>전체 보기</button>
+      <button class="idea-tab" type="button" role="tab" aria-selected="false" data-idea="1"><span class="dot"></span>묶음 1 · 상품</button>
+      <button class="idea-tab" type="button" role="tab" aria-selected="false" data-idea="2"><span class="dot"></span>묶음 2 · 고객 응대</button>
+      <button class="idea-tab" type="button" role="tab" aria-selected="false" data-idea="3"><span class="dot"></span>묶음 3 · 심사·리스크</button>
+      <button class="idea-tab" type="button" role="tab" aria-selected="false" data-idea="4"><span class="dot"></span>묶음 4 · 시장·보고</button>
+    </div>
+
+    <section class="idea-group" data-idea="1">
     <h5 class="h5">묶음 1. 상품 업무</h5>
     <div class="table-wrap">
       <table>
@@ -1172,6 +1595,9 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     </div>
     <div class="callout mint"><span class="tag">팀으로 묶으면</span><div><p>세 에이전트를 팀으로 묶으면, 새 상품이 나왔을 때 비교, 요약, 판매 포인트를 한 번에 받는 상품 분석 팀이 됩니다.</p></div></div>
 
+    </section>
+
+    <section class="idea-group" data-idea="2">
     <h5 class="h5">묶음 2. 고객 응대 업무</h5>
     <div class="table-wrap">
       <table>
@@ -1185,6 +1611,9 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     </div>
     <div class="callout mint"><span class="tag">팀으로 묶으면</span><div><p>세 에이전트를 묶으면, 문의가 들어왔을 때 답변 초안을 만들고, 비슷한 민원 패턴을 참고하고, 규정 적합성까지 점검하는 고객 응대 팀이 됩니다.</p></div></div>
 
+    </section>
+
+    <section class="idea-group" data-idea="3">
     <h5 class="h5">묶음 3. 심사 및 리스크 업무 <span class="tag-soft">오늘 만든 것과 이어집니다</span></h5>
     <div class="table-wrap">
       <table>
@@ -1199,6 +1628,9 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     </div>
     <div class="callout mint"><span class="tag">팀으로 묶으면</span><div><p>오늘 만든 심사와 리스크 에이전트에 집계와 사유서 작성을 더하면, 청약 업무 전체를 처리하는 팀으로 확장됩니다.</p></div></div>
 
+    </section>
+
+    <section class="idea-group" data-idea="4">
     <h5 class="h5">묶음 4. 시장 및 보고 업무</h5>
     <div class="table-wrap">
       <table>
@@ -1212,19 +1644,34 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
       </table>
     </div>
     <div class="callout mint"><span class="tag">팀으로 묶으면</span><div><p>시장 동향, 변경점, 회의 정리 결과를 주간 보고 통합 에이전트가 모으면, 부서 보고를 자동으로 엮는 팀이 됩니다.</p></div></div>
+    </section>
+
     <div class="callout quote"><span class="tag">메모</span><div><p>앞에서 만든 work 폴더의 업무 메모를 떠올려 보세요. 거기 적은 반복 업무가 바로 좋은 후보입니다. 묶음에서 고른 아이디어와 본인 업무를 합쳐도 됩니다.</p></div></div>
   </section>
 
   <section class="block" id="s-2-3-6">
     <h3 class="h3">직접 설계해 보기</h3>
     <p>아래 빈칸을 채우며, 만들고 싶은 에이전트의 컨셉을 잡아 보세요.</p>
-    <div class="worksheet">
-      <div class="ws-title">WORK SHEET · 내가 만들 에이전트</div>
-      <div class="wrow"><span class="wl">내가 만들 에이전트</span><span class="wv"></span></div>
-      <div class="wrow"><span class="wl">역할 (무엇을 하나)</span><span class="wv"></span></div>
-      <div class="wrow"><span class="wl">정보 범위 (어떤 자료를 보나)</span><span class="wv"></span></div>
-      <div class="wrow"><span class="wl">출력 형식 (어떻게 답하나)</span><span class="wv"></span></div>
-      <div class="wrow"><span class="wl">페르소나 (어떤 태도인가)</span><span class="wv"></span></div>
+    <div class="worksheet pb" id="promptBuilder">
+      <div class="ws-title">WORK SHEET · 내가 만들 에이전트 — 4축 실시간 프롬프트 빌더</div>
+      <p style="font-size:14px;color:var(--muted);margin:0 0 4px">칸에 입력하면 아래 코드블럭의 <strong>Claude 요청 프롬프트</strong>와 <strong>4축 설명문</strong>이 바로 조립됩니다. 비워 둔 칸은 예시 문구로 채워집니다.</p>
+      <div class="pb-grid">
+        <div class="pb-field"><label for="pbDept">부서 / 업무</label><input class="pb-input" id="pbDept" type="text" data-key="dept" placeholder="예: 생명보험 상품개발팀" autocomplete="off"></div>
+        <div class="pb-field"><label for="pbName">에이전트 이름</label><input class="pb-input" id="pbName" type="text" data-key="name" placeholder="예: 상품 비교 분석가" autocomplete="off"></div>
+        <div class="pb-field wide"><label for="pbRole"><i>1</i>역할 (무엇을 하나)</label><textarea class="pb-input" id="pbRole" data-key="role" rows="2" placeholder="예: 새 상품이 나오면 기존 상품과 보장·보험료·조건을 비교해 표로 정리한다"></textarea></div>
+        <div class="pb-field wide"><label for="pbScope"><i>2</i>정보 범위 (어떤 자료를 보나)</label><input class="pb-input" id="pbScope" type="text" data-key="scope" placeholder="예: 상품요약서, 상품안내 자료, 경쟁사 비교표" autocomplete="off"></div>
+        <div class="pb-field wide"><label for="pbOut"><i>3</i>출력 형식 (어떻게 답하나)</label><input class="pb-input" id="pbOut" type="text" data-key="out" placeholder="예: 두괄식 결론 1줄 + 비교표(보장·보험료·조건) + 다음 확인 사항" autocomplete="off"></div>
+        <div class="pb-field wide"><label for="pbPersona"><i>4</i>페르소나 (어떤 태도인가)</label><input class="pb-input" id="pbPersona" type="text" data-key="persona" placeholder="예: 꼼꼼한 상품 분석가. 근거가 없으면 추측하지 않고 '확인 필요'로 표시" autocomplete="off"></div>
+      </div>
+      <div class="pb-actions">
+        <button class="pb-act" type="button" id="pbExample">예시로 채우기</button>
+        <button class="pb-act" type="button" id="pbClear">비우기</button>
+        <span class="pb-live">입력하는 대로 실시간 조립됩니다</span>
+      </div>
+    </div>
+    <div class="prompt">
+      <div class="prompt-head"><span class="prompt-label">실시간 조립 결과 · Claude 요청 프롬프트 + 4축 설명문</span><button class="copy" type="button">복사</button></div>
+      <pre><code id="builderOut" class="pb-out"></code></pre>
     </div>
     <p>네 칸을 혼자 다 채우기 어려우면, 역할만 정하고 Claude에게 나머지를 제안해 달라고 하세요. 다음처럼 물어보면 됩니다.</p>
     <div class="prompt">
@@ -1237,12 +1684,16 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     <h4 class="h4">만들고 실행하기</h4>
     <p>컨셉이 정해지면, 앞과 같은 순서로 만듭니다.</p>
     <ol class="steps">
-      <li><span class="t">실습 폴더에서 claude를 실행하고, /agents로 새 에이전트를 만듭니다.</span><p>(Project 저장, Generate with Claude 선택)</p></li>
-      <li><span class="t">위에서 정한 4축을 설명으로 적어 넣습니다.</span></li>
+      <li><span class="t">실습 폴더에서 claude를 실행하고, Claude에게 새 서브에이전트 파일을 만들어 달라고 요청합니다.</span><p>위 빌더의 코드블럭을 복사해 입력창에 붙여넣으면 됩니다. 저장 위치는 프로젝트 범위(<span class="inline">.claude/agents/</span>)입니다.</p></li>
+      <li><span class="t">위에서 정한 4축이 description과 시스템 프롬프트에 반영됐는지 확인합니다.</span><p>도구(읽기 전용부터), 모델(sonnet·opus·haiku·fable·inherit), 기억(project 추천) 설정도 함께 확인합니다.</p></li>
       <li><span class="t">에이전트가 만들어지면, 실제 업무 요청을 넣어 시켜 봅니다.</span></li>
       <li><span class="t">결과를 보고 다듬습니다.</span><p>원하는 형식이 아니면 예시를 주며 고칩니다.</p></li>
     </ol>
     <div class="callout quote"><span class="tag">자료가 필요하다면</span><div><p>자료가 필요한 에이전트라면, 실습 폴더 안에 관련 파일을 넣어 두고 시키면 됩니다. 청약 심사 때 data 폴더의 청약 건들을 읽었던 것과 같습니다.</p></div></div>
+    <div class="task-box">
+      <div class="task-info"><span class="task-kicker">실습 체크</span><span class="task-title">나만의 에이전트 설계·실행</span></div>
+      <button class="chk-btn" type="button" data-task="my-agent" data-title="나만의 에이전트 설계·실행" aria-pressed="false"><span class="chk-ic">✓</span><span class="chk-tx">완료 체크</span></button>
+    </div>
   </section>
 
   <hr class="divider">
@@ -1282,15 +1733,15 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     <div class="tips">
       <div class="tip">
         <div class="tt"><span class="ic">👀</span>Claude가 지금 뭘 하는지 보고 싶을 때</div>
-        <p>작업이 길어지면 Claude가 무엇을 하는지 궁금할 수 있습니다. <kbd>Ctrl</kbd> + <kbd>O</kbd>를 누르면 지금 하고 있는 일을 자세히 보여줍니다.</p>
+        <p>작업이 길어지면 Claude가 무엇을 하는지 궁금할 수 있습니다. <kbd>Ctrl</kbd> + <kbd>O</kbd>(알파벳 <strong>O</strong>)를 누르면 <strong>트랜스크립트 뷰어(transcript viewer)</strong>가 열려 도구 사용 내역과 실행 과정을 자세히 보여줍니다. 다시 누르면 원래 화면으로 돌아오고, 뷰어 안에서 <kbd>Esc</kbd>로 닫아도 됩니다. (<kbd>Ctrl</kbd> + 숫자 0이 아닙니다.)</p>
       </div>
       <div class="tip">
         <div class="tt"><span class="ic">🧠</span>더 똑똑한 모델로 바꾸고 싶을 때</div>
-        <p><span class="inline">/model</span>을 입력하면 모델을 바꿀 수 있습니다. 간단한 일은 빠른 모델을, 어려운 일은 강한 모델을 쓰면 효율적입니다.</p>
+        <p><span class="inline">/model</span>을 입력하면 모델을 바꿀 수 있습니다. 간단한 일은 빠른 모델(Sonnet·Haiku)을, 어려운 일은 강한 모델(Opus·Fable)을 쓰면 효율적입니다. 2026년 12월 기준으로는 Opus 5.5가 복잡한 작업의 권장 시작점, Sonnet 5.5는 가볍고 범위가 분명한 작업, Haiku 5.5는 빠르고 단순한 작업, Fable 5.2는 가장 어렵고 긴 작업에 씁니다.</p>
       </div>
       <div class="tip">
         <div class="tt"><span class="ic">↩️</span>실수로 창을 닫았을 때</div>
-        <p>작업하던 창을 실수로 닫아도, 이전 대화로 돌아갈 수 있습니다. 파워셀 환경에서 <span class="inline">claude -r</span> 입력하기</p>
+        <p>작업하던 창을 실수로 닫아도 이전 대화로 돌아갈 수 있습니다. 터미널(윈도우는 PowerShell)에서 <span class="inline">claude -r</span> 또는 <span class="inline">claude --resume</span>을 입력하면 지난 대화 목록에서 골라 이어서 할 수 있습니다. 대화 중이라면 <span class="inline">/resume</span>을 입력해도 됩니다.</p>
       </div>
     </div>
   </section>
@@ -1308,13 +1759,13 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
   <section class="block" id="s-final-4">
     <h3 class="h3">만든 에이전트를 팀에 공유하려면</h3>
     <p>오늘 만든 청약 심사, 리스크 점검 같은 에이전트도 팀원과 나눌 수 있습니다.</p>
-    <p>에이전트를 만들 때 저장 위치를 Project로 선택하면, 실습 폴더 안의 <span class="inline">.claude/agents</span> 폴더에 에이전트가 파일(<span class="inline">.md</span>) 형태로 저장됩니다. 이 폴더 안의 에이전트 파일이 곧 그 에이전트의 전부입니다.</p>
+    <p>에이전트를 만들 때 프로젝트 범위(<span class="inline">.claude/agents/</span>)에 저장하면, 실습 폴더 안의 <span class="inline">.claude/agents</span> 폴더에 에이전트가 파일(<span class="inline">.md</span>) 형태로 저장됩니다. 이 폴더 안의 에이전트 파일이 곧 그 에이전트의 전부입니다.</p>
     <p>그래서 공유 방법은 간단합니다.</p>
     <ol class="steps">
       <li><span class="t"><span class="inline">.claude/agents</span> 폴더의 에이전트 파일을 팀원에게 전달합니다.</span></li>
       <li><span class="t">팀원이 자신의 프로젝트 폴더 안 같은 위치(<span class="inline">.claude/agents</span>)에 그 파일을 넣으면, 동일한 에이전트를 바로 쓸 수 있습니다.</span></li>
     </ol>
-    <p>만약 기억까지 넘기고 싶다면 <span class="inline">.claude/agent-memory</span> 까지 옮기면 됩니다.</p>
+    <p>만약 기억까지 넘기고 싶다면 <span class="inline">.claude/agent-memory/&lt;에이전트 이름&gt;/</span> 폴더까지 옮기면 됩니다.</p>
     <figure class="fig">
       <img src="images/img-19.png" alt="노트북의 Gem 링크와 에이전트 파일이 담긴 폴더가 팀원들의 모니터로 퍼져 함께 같은 도구를 쓰는 모습" loading="lazy" width="1344" height="756">
       <figcaption><span class="fig-n">IMG 19</span> Gem은 <strong>링크</strong>로, 에이전트는 <strong>.claude/agents 파일</strong>로 공유해 팀이 같은 도구를 쓰게 합니다.</figcaption>
@@ -1339,6 +1790,7 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
   <h4>오늘의 교안을 마치며</h4>
   <p>[생명] 1-1 · 1-2 · 2-2 · 2-3 통합 교안 — 생성형 AI 실무 세미나</p>
   <p>Gem으로 묻고 답하는 일에서, 에이전트 팀으로 폴더의 자료를 조사해 결과물을 만드는 일까지.</p>
+  <p style="font-size:12.5px;color:#9fb4da;margin-top:10px">2026년 12월 20일 최신 확인 · Claude Code 공식 문서(v2.1.353) · Gemini 앱 고객센터 기준</p>
   <div class="fchips">
     <a href="#top">↑ 맨 위로</a>
     <a href="#p-1-1">1-1 AI 이해와 자동화</a>
@@ -1351,43 +1803,37 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
 </main>
 </div>
 
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로 이동">↑</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기" aria-hidden="true">
+  <button class="lb-close" id="lbClose" type="button" aria-label="닫기">✕</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
 <script>
 (function(){
   var doc = document.documentElement;
-  var pbar = document.getElementById('pbar');
-  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
-  var map = {};
-  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
-  var targets = Array.prototype.slice.call(document.querySelectorAll('main [id]')).filter(function(el){ return map[el.id]; });
-  var lastId = null;
+  doc.classList.add('js');
+  var body = document.body;
 
-  function onScroll(){
-    var top = window.pageYOffset || doc.scrollTop || 0;
-    var h = Math.max(1, doc.scrollHeight - window.innerHeight);
-    if (pbar) pbar.style.width = Math.max(0, Math.min(100, (top / h) * 100)).toFixed(1) + '%';
-    var y = top + 130, cur = null;
-    for (var i = 0; i < targets.length; i++) {
-      if (targets[i].getBoundingClientRect().top + top <= y) cur = targets[i].id;
-    }
-    if (cur && cur !== lastId) {
-      lastId = cur;
-      links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
-    }
+  function storeGet(key, fallback){
+    try { var raw = window.localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch(e){ return fallback; }
   }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  function storeSet(key, val){
+    try { window.localStorage.setItem(key, JSON.stringify(val)); } catch(e){}
+  }
 
+  /* ---------- 1) copy buttons (31개 기존 + 신규) ---------- */
   document.addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('.copy') : null;
     if (!btn) return;
     var scope = btn.closest('.prompt, .qline');
     if (!scope) return;
     var src = scope.querySelector('.qtext') || scope.querySelector('pre code') || scope.querySelector('code');
-    var text = src ? src.innerText.replace(/\s+$/, '') : '';
+    var text = src ? (src.innerText || src.textContent || '').replace(/\s+$/, '') : '';
     function done(ok){
-      var prev = btn.getAttribute('data-label') || btn.textContent;
-      btn.setAttribute('data-label', prev);
+      var prev = btn.getAttribute('data-orig') || btn.textContent;
+      btn.setAttribute('data-orig', prev);
       btn.textContent = ok ? '복사됨 ✓' : '복사 실패';
       btn.classList.add('done');
       setTimeout(function(){ btn.textContent = prev; btn.classList.remove('done'); }, 1500);
@@ -1406,13 +1852,441 @@ kbd{font-family:var(--mono);font-size:.84em;background:#fff;border:1px solid #c4
     } else { fallback(); }
   });
 
-  var body = document.body;
+  /* ---------- 2) scroll: progress bar · TOC active · back to top ---------- */
+  var pbar = document.getElementById('pbar');
+  var toTop = document.getElementById('toTop');
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var targets = Array.prototype.slice.call(document.querySelectorAll('main [id]')).filter(function(el){ return map[el.id]; });
+  var lastId = null;
+  function onScroll(){
+    var top = window.pageYOffset || doc.scrollTop || 0;
+    var h = Math.max(1, doc.scrollHeight - window.innerHeight);
+    if (pbar) pbar.style.width = Math.max(0, Math.min(100, (top / h) * 100)).toFixed(1) + '%';
+    var y = top + 130, cur = null;
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i].getBoundingClientRect().top + top <= y) cur = targets[i].id;
+    }
+    if (cur && cur !== lastId) {
+      lastId = cur;
+      links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#' + cur); });
+    }
+    if (toTop) toTop.classList.toggle('on', top > 650);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  if (toTop) toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* ---------- 3) mobile TOC drawer ---------- */
   var tgl = document.getElementById('tocToggle');
   var bd = document.getElementById('backdrop');
+  function closeToc(){ body.classList.remove('toc-open'); }
   if (tgl) tgl.addEventListener('click', function(){ body.classList.toggle('toc-open'); });
-  if (bd) bd.addEventListener('click', function(){ body.classList.remove('toc-open'); });
-  links.forEach(function(a){ a.addEventListener('click', function(){ body.classList.remove('toc-open'); }); });
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') body.classList.remove('toc-open'); });
+  if (bd) bd.addEventListener('click', closeToc);
+  links.forEach(function(a){ a.addEventListener('click', closeToc); });
+
+  /* ---------- 4) 글자 크기 (localStorage) ---------- */
+  var fsKey = 'gyoan_fs_v1';
+  var fsBtns = Array.prototype.slice.call(document.querySelectorAll('.fs-btn[data-fs]'));
+  function applyFs(val){
+    if (val !== 'sm' && val !== 'lg') val = 'md';
+    doc.setAttribute('data-fs', val);
+    fsBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-fs') === val ? 'true' : 'false'); });
+  }
+  applyFs(storeGet(fsKey, 'md'));
+  fsBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var v = b.getAttribute('data-fs');
+      applyFs(v); storeSet(fsKey, v);
+    });
+  });
+
+  /* ---------- 5) 실습 체크리스트 · 진행률 (localStorage) ---------- */
+  var taskKey = 'gyoan_tasks_v1';
+  var chkBtns = Array.prototype.slice.call(document.querySelectorAll('.chk-btn'));
+  var taskState = storeGet(taskKey, {});
+  if (!taskState || typeof taskState !== 'object') taskState = {};
+  var total = chkBtns.length;
+  var sideList = document.getElementById('sideChecklist');
+  var sideItems = {};
+  var sideProgress = document.getElementById('sideProgress');
+  var topProgressBtn = document.getElementById('topProgressBtn');
+  var topProgressText = document.getElementById('topProgressText');
+  var topProgressBar = document.getElementById('topProgressBar');
+  var sideProgressText = document.getElementById('sideProgressText');
+  var sideProgressBar = document.getElementById('sideProgressBar');
+  var sideProgressCount = document.getElementById('sideProgressCount');
+
+  function toggleTask(id){
+    if (!id) return;
+    if (taskState[id]) delete taskState[id]; else taskState[id] = true;
+    storeSet(taskKey, taskState);
+    renderTasks();
+  }
+  function renderTasks(){
+    var done = 0;
+    chkBtns.forEach(function(btn){
+      var id = btn.getAttribute('data-task');
+      var on = !!taskState[id];
+      if (on) done++;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var tx = btn.querySelector('.chk-tx');
+      if (tx) tx.textContent = on ? '완료됨' : '완료 체크';
+      var blk = btn.closest ? btn.closest('.block') : null;
+      if (blk) blk.classList.toggle('task-done', on);
+      if (sideItems[id]) {
+        sideItems[id].classList.toggle('done', on);
+        sideItems[id].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    });
+    var pct = total ? Math.round(done / total * 100) : 0;
+    if (topProgressText) topProgressText.textContent = pct + '%';
+    if (topProgressBar) topProgressBar.style.width = pct + '%';
+    if (sideProgressText) sideProgressText.textContent = pct + '%';
+    if (sideProgressBar) sideProgressBar.style.width = pct + '%';
+    if (sideProgressCount) sideProgressCount.textContent = (total && done === total) ? ('모든 실습 완료! (' + done + ' / ' + total + ')') : (done + ' / ' + total + ' 완료');
+    var allDone = total > 0 && done === total;
+    if (sideProgress) sideProgress.classList.toggle('done', allDone);
+    if (topProgressBtn) topProgressBtn.classList.toggle('done', allDone);
+  }
+  if (sideList) {
+    chkBtns.forEach(function(btn){
+      var id = btn.getAttribute('data-task');
+      var title = btn.getAttribute('data-title') || id;
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'sc-item';
+      item.setAttribute('data-task', id);
+      item.setAttribute('aria-pressed', 'false');
+      var box = document.createElement('span'); box.className = 'box'; box.setAttribute('aria-hidden','true');
+      var tx = document.createElement('span'); tx.textContent = title;
+      item.appendChild(box); item.appendChild(tx);
+      item.addEventListener('click', function(){ toggleTask(id); });
+      sideItems[id] = item;
+      sideList.appendChild(item);
+    });
+  }
+  chkBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ toggleTask(btn.getAttribute('data-task')); });
+  });
+  var resetBtn = document.getElementById('progressReset');
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    taskState = {}; storeSet(taskKey, taskState); renderTasks();
+  });
+  if (topProgressBtn) topProgressBtn.addEventListener('click', function(){
+    if (window.innerWidth <= 1080) {
+      body.classList.add('toc-open');
+      var wrap = document.getElementById('sideChecklistWrap');
+      if (wrap) wrap.open = true;
+    } else {
+      var first = null;
+      for (var i = 0; i < chkBtns.length; i++) {
+        if (!taskState[chkBtns[i].getAttribute('data-task')]) { first = chkBtns[i]; break; }
+      }
+      var el = first || chkBtns[0];
+      if (el && el.closest) {
+        var blk = el.closest('.block');
+        if (blk && blk.scrollIntoView) blk.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+      var wrap2 = document.getElementById('sideChecklistWrap');
+      if (wrap2) wrap2.open = true;
+    }
+  });
+  renderTasks();
+
+  /* ---------- 6) 인터랙티브 Q&A (1~4단계 탭 · 질문 클릭 → 챗봇 답변) ---------- */
+  var qaTabs = Array.prototype.slice.call(document.querySelectorAll('.qa-tab'));
+  var qaItems = Array.prototype.slice.call(document.querySelectorAll('.qa'));
+  var qaStages = Array.prototype.slice.call(document.querySelectorAll('.qa-lab-wrap .stage'));
+  var qaExpand = document.getElementById('qaExpandAll');
+  function qaOpen(qa){
+    if (qa.classList.contains('open') || qa.classList.contains('busy')) return;
+    qa.classList.add('busy');
+    var tg = qa.querySelector('.qa-toggle'); if (tg) tg.setAttribute('aria-expanded','true');
+    qa._timer = setTimeout(function(){
+      qa.classList.remove('busy');
+      qa.classList.add('open');
+      qa._timer = null;
+    }, 340);
+  }
+  function qaClose(qa){
+    if (qa._timer) { clearTimeout(qa._timer); qa._timer = null; }
+    qa.classList.remove('busy','open');
+    var tg = qa.querySelector('.qa-toggle'); if (tg) tg.setAttribute('aria-expanded','false');
+  }
+  document.addEventListener('click', function(e){
+    if (!e.target.closest) return;
+    var tab = e.target.closest('.qa-tab');
+    if (tab) {
+      var stage = tab.getAttribute('data-stage');
+      qaTabs.forEach(function(t){ var on = t === tab; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      qaStages.concat(qaItems).forEach(function(el){
+        var show = stage === 'all' || el.getAttribute('data-stage') === stage;
+        if (show) el.removeAttribute('hidden'); else el.setAttribute('hidden','');
+      });
+      if (qaExpand) qaExpand.textContent = '전체 답변 펼치기';
+      return;
+    }
+    if (e.target.closest('#qaExpandAll')) {
+      var visible = qaItems.filter(function(q){ return !q.hasAttribute('hidden'); });
+      var anyClosed = visible.some(function(q){ return !q.classList.contains('open'); });
+      visible.forEach(function(q){ if (anyClosed) qaOpen(q); else qaClose(q); });
+      if (qaExpand) qaExpand.textContent = anyClosed ? '전체 답변 접기' : '전체 답변 펼치기';
+      return;
+    }
+    if (e.target.closest('.copy')) return;
+    var qa = e.target.closest('.qa');
+    if (!qa) return;
+    if (e.target.closest('.qa-toggle') || e.target.closest('.qline') || e.target.closest('.q-badge')) {
+      if (qa.classList.contains('open') || qa.classList.contains('busy')) qaClose(qa); else qaOpen(qa);
+    }
+  });
+
+  /* ---------- 7) 나만의 에이전트 4축 실시간 프롬프트 빌더 ---------- */
+  var pbInputs = Array.prototype.slice.call(document.querySelectorAll('.pb-input'));
+  var builderOut = document.getElementById('builderOut');
+  var pbExample = document.getElementById('pbExample');
+  var pbClear = document.getElementById('pbClear');
+  var pbFallback = {
+    dept: '[내 부서/업무]',
+    name: '[에이전트 이름]',
+    role: '[역할: 무엇을 하나]',
+    scope: '[정보 범위: 어떤 자료를 보나]',
+    out: '[출력 형식: 어떻게 답하나]',
+    persona: '[페르소나: 어떤 태도인가]'
+  };
+  function pbVal(key){
+    var el = null;
+    for (var i = 0; i < pbInputs.length; i++) { if (pbInputs[i].getAttribute('data-key') === key) { el = pbInputs[i]; break; } }
+    var v = el ? el.value.replace(/\s+/g, ' ').trim() : '';
+    return v || pbFallback[key];
+  }
+  function buildPrompt(){
+    if (!builderOut) return;
+    var dept = pbVal('dept'), name = pbVal('name'), role = pbVal('role'), scope = pbVal('scope'), out = pbVal('out'), persona = pbVal('persona');
+    var lines = [
+      '.claude/agents 폴더에 "' + name + '" 서브에이전트 파일을 만들어줘. (프로젝트 범위, 이 프로젝트에서만 사용)',
+      '나는 ' + dept + '에서 일하는 사람이야.',
+      '',
+      '[4축]',
+      '1. 역할: ' + role,
+      '2. 정보 범위: ' + scope,
+      '3. 출력 형식: ' + out,
+      '4. 페르소나: ' + persona,
+      '',
+      '이 내용을 바탕으로 호출 조건(description)과 시스템 프롬프트를 작성하고,',
+      '도구(tools)는 읽기 전용인 Read, Grep, Glob만 허용해줘. 모델(model)은 sonnet, 기억(memory)은 project로 설정해줘.',
+      "자료에 없는 내용은 추측하지 말고 '확인 필요'로 표시하도록 판단 기준도 넣어줘.",
+      '',
+      '[4축 설명문]',
+      '· 역할 — ' + role + ' / 무엇을 하는가를 한 문장으로 적습니다.',
+      '· 정보 범위 — ' + scope + ' / 어디까지 보고 판단할지 정합니다. 자료 밖은 추측하지 않게 울타리가 됩니다.',
+      '· 출력 형식 — ' + out + ' / 표·불릿·보고체 등 어떻게 답할지 정해 결과를 매번 같은 모양으로 만듭니다.',
+      '· 페르소나 — ' + persona + ' / 어떤 태도를 가질지 정해 판단의 일관성을 만듭니다.'
+    ];
+    builderOut.textContent = lines.join('\n');
+  }
+  pbInputs.forEach(function(i){ i.addEventListener('input', buildPrompt); });
+  if (pbExample) pbExample.addEventListener('click', function(){
+    var ex = {
+      dept: '생명보험 상품개발팀',
+      name: '상품 비교 분석가',
+      role: '새 상품이 나오면 기존 상품과 보장·보험료·조건을 비교해 표로 정리한다',
+      scope: '상품요약서, 상품안내 자료, 경쟁사 비교표',
+      out: '두괄식 결론 1줄 + 비교표(보장·보험료·조건) + 다음 확인 사항',
+      persona: "꼼꼼한 상품 분석가. 근거가 없으면 추측하지 않고 '확인 필요'로 표시"
+    };
+    pbInputs.forEach(function(i){ var k = i.getAttribute('data-key'); if (ex[k] !== undefined) i.value = ex[k]; });
+    buildPrompt();
+  });
+  if (pbClear) pbClear.addEventListener('click', function(){
+    pbInputs.forEach(function(i){ i.value = ''; });
+    buildPrompt();
+  });
+  buildPrompt();
+
+  /* ---------- 8) 나만의 에이전트 아이디어 4묶음 탭 ---------- */
+  var ideaTabs = Array.prototype.slice.call(document.querySelectorAll('.idea-tab'));
+  var ideaGroups = Array.prototype.slice.call(document.querySelectorAll('.idea-group'));
+  ideaTabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var v = tab.getAttribute('data-idea');
+      ideaTabs.forEach(function(t){ var on = t === tab; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      ideaGroups.forEach(function(g){
+        var show = v === 'all' || g.getAttribute('data-idea') === v;
+        if (show) g.removeAttribute('hidden'); else g.setAttribute('hidden','');
+      });
+    });
+  });
+
+  /* ---------- 9) 이미지 라이트박스 ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbClose = document.getElementById('lbClose');
+  var lastFocus = null;
+  function openLightbox(src, alt, capHtml){
+    if (!lightbox || !lbImg) return;
+    lastFocus = document.activeElement;
+    lbImg.src = src; lbImg.alt = alt || '';
+    if (lbCap) lbCap.innerHTML = capHtml || '';
+    lightbox.classList.add('on');
+    lightbox.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    if (lbClose) lbClose.focus();
+  }
+  function closeLightbox(){
+    if (!lightbox) return;
+    lightbox.classList.remove('on');
+    lightbox.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.fig img')).forEach(function(img){
+    img.setAttribute('tabindex','0');
+    img.setAttribute('role','button');
+    img.setAttribute('aria-label','이미지 크게 보기: ' + (img.getAttribute('alt') || ''));
+    img.addEventListener('click', function(){
+      var fig = img.closest ? img.closest('.fig') : null;
+      var cap = fig ? fig.querySelector('figcaption') : null;
+      openLightbox(img.getAttribute('src'), img.getAttribute('alt'), cap ? cap.innerHTML : '');
+    });
+    img.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); }
+    });
+  });
+  if (lbClose) lbClose.addEventListener('click', closeLightbox);
+  if (lightbox) lightbox.addEventListener('click', function(e){ if (e.target === lightbox) closeLightbox(); });
+
+  /* ---------- 10) 임원회의 생존게임 미니 시뮬레이션 ---------- */
+  var svStart = document.getElementById('svStart');
+  var svRound = document.getElementById('svRound');
+  var svProb = document.getElementById('svProb');
+  var svMeter = document.getElementById('svMeter');
+  var svTag = document.getElementById('svTag');
+  var svQuestion = document.getElementById('svQuestion');
+  var svChoices = document.getElementById('svChoices');
+  var svFeedback = document.getElementById('svFeedback');
+  var svResult = document.getElementById('svResult');
+  var svRounds = [
+    {
+      tag: '1라운드 · 첫 번째 공격 질문',
+      q: '“그 금리 상승이 우리 상품 해지율에 얼마나 영향을 줄 것으로 보십니까? 근거 수치부터 말씀하세요.”',
+      choices: [
+        { t: '두괄식 결론 + 근거 수치 + 기간을 먼저 제시한다', d: 20, ok: true, r: '근거부터 제시하니 임원들이 반박하지 않습니다. 생존 확률이 올라갑니다.' },
+        { t: '“시장 상황이라 아직 지켜봐야 합니다”라고 넘긴다', d: -20, ok: false, r: '근거 없는 회피로 회의실 공기가 차가워집니다.' }
+      ]
+    },
+    {
+      tag: '2라운드 · 두 번째 공격 질문',
+      q: '“경쟁사 대비 우리 보장이 약하다는 지적에는 어떻게 답하시겠습니까?”',
+      choices: [
+        { t: '비교 기준과 출처를 밝히고, 우리 상품이 유리한 조건을 함께 제시한다', d: 20, ok: true, r: '비교 기준을 투명하게 보여 주어 신뢰를 얻습니다.' },
+        { t: '“경쟁사 상품은 정확하지 않습니다”라고 잘라 말한다', d: -15, ok: false, r: '근거 없이 상대를 부정하면 추가 질문만 늘어납니다.' }
+      ]
+    },
+    {
+      tag: '보스 질문 · 마지막 관문',
+      q: '“그래서 다음 분기에 무엇을 바꾸겠다는 겁니까? 예산과 일정까지 말씀하세요.”',
+      choices: [
+        { t: '다음 액션 2개와 담당·일정, 확인이 필요한 항목을 구분해 제시한다', d: 20, ok: true, r: '실행안까지 내놓으니 보고가 통과합니다.' },
+        { t: '“검토 후 다시 보고드리겠습니다”라고만 말한다', d: -15, ok: false, r: '결론 없는 보고에 임원들이 고개를 저었습니다.' }
+      ]
+    }
+  ];
+  var svIdx = 0, svScore = 50, svLocked = false;
+  function svSetProb(){
+    if (svProb) svProb.textContent = svScore + '%';
+    if (svMeter) svMeter.style.width = svScore + '%';
+  }
+  function svShowQuestion(){
+    var r = svRounds[svIdx];
+    if (!r) return;
+    svLocked = false;
+    if (svTag) { svTag.textContent = r.tag; svTag.hidden = false; }
+    if (svQuestion) svQuestion.textContent = r.q;
+    if (svFeedback) { svFeedback.hidden = true; svFeedback.className = 'sv-fb'; svFeedback.textContent = ''; }
+    if (svResult) { svResult.hidden = true; svResult.innerHTML = ''; }
+    if (svRound) svRound.textContent = String(svIdx + 1);
+    if (svStart) svStart.style.display = 'none';
+    if (svChoices) {
+      svChoices.innerHTML = '';
+      r.choices.forEach(function(c, i){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'sv-choice';
+        var abc = document.createElement('span'); abc.className = 'abc'; abc.textContent = (i === 0 ? 'A' : 'B');
+        var tx = document.createElement('span'); tx.textContent = c.t;
+        b.appendChild(abc); b.appendChild(tx);
+        b.addEventListener('click', function(){ svChoose(c); });
+        svChoices.appendChild(b);
+      });
+    }
+  }
+  function svFinish(){
+    if (svResult) {
+      var verdict = svScore >= 75 ? '살아남았습니다! 🎉' : (svScore >= 50 ? '간신히 통과했습니다.' : '회의실에서 위기에 몰렸습니다.');
+      svResult.innerHTML = '<b>최종 생존 확률 ' + svScore + '% — ' + verdict + '</b>'
+        + '<ul><li><b>가장 위험한 답변</b>: 근거 없이 “지켜보자”거나 상대를 부정하는 답</li>'
+        + '<li><b>살아남는 답변 방향</b>: 두괄식 결론 → 근거(수치·기간·출처) → 다음 액션(담당·일정)</li></ul>';
+      svResult.hidden = false;
+    }
+    if (svStart) { svStart.style.display = ''; svStart.textContent = '다시 시작'; }
+  }
+  function svChoose(c){
+    if (svLocked) return;
+    svLocked = true;
+    svScore = Math.max(5, Math.min(99, svScore + c.d));
+    svSetProb();
+    if (svFeedback) {
+      svFeedback.className = 'sv-fb ' + (c.ok ? 'ok' : 'no');
+      svFeedback.textContent = (c.ok ? '✓ ' : '✕ ') + c.r;
+      svFeedback.hidden = false;
+    }
+    if (svChoices) {
+      Array.prototype.slice.call(svChoices.querySelectorAll('.sv-choice')).forEach(function(b){
+        b.disabled = true; b.style.opacity = '0.5'; b.style.cursor = 'default';
+      });
+    }
+    svIdx++;
+    if (svIdx >= svRounds.length) {
+      setTimeout(svFinish, 550);
+    } else {
+      var next = document.createElement('button');
+      next.type = 'button'; next.className = 'sv-btn'; next.textContent = '다음 질문으로 →';
+      next.addEventListener('click', svShowQuestion);
+      if (svChoices) svChoices.appendChild(next);
+    }
+  }
+  if (svStart) svStart.addEventListener('click', function(){
+    svIdx = 0; svScore = 50;
+    svSetProb(); svShowQuestion();
+  });
+  svSetProb();
+
+  /* ---------- 11) Escape: 목차 드로어 · 라이트박스 닫기 ---------- */
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      closeToc();
+      if (lightbox && lightbox.classList.contains('on')) closeLightbox();
+    }
+  });
+
+  /* ---------- 12) 스크롤 리빌 (IntersectionObserver) ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('main .part-head, main .block, main .fig, main .callout, main .worksheet, main .survive, main .qa-lab, main .task-box'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    revealEls.forEach(function(el){ el.classList.add('reveal'); });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {rootMargin: '0px 0px -6% 0px', threshold: 0.03});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('reveal', 'in'); });
+  }
 })();
 </script>
 </body>
